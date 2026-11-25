@@ -73,7 +73,7 @@ Rückgabewert 0 heißt ohne Befund, 1 heißt Treffer; die Treffer stehen mit Zei
 | PRs, die vor der Einführung der Regel geöffnet wurden | CI-Prüfung des jeweiligen Repos | nur der PR-Titel |
 | Reverts | niemand | keine Ausnahme; lokal mit `git revert -s` erzeugen, der Hook erklärt das bei einem `Revert "…"` ohne Zeile |
 
-**Muster ändern:** `ki-muster.txt` ist die einzige Liste. Wer ein Muster ergänzt, ergänzt in `tests/test_ki_hinweise.py` je ein Beispiel, das anschlagen muss, und eines, das durchgehen muss. Die Muster zielen nur auf Identitäten von Werkzeugen: Adressen der Anbieter, Bot-Konten, Produktnamen, die keine Vornamen sind, und Zeilen „Generated with …“. Vornamen von Menschen zählen nie, auch wenn ein Werkzeug so heißt: `Signed-off-by: Jules Verne <jules@example.org>` geht durch, ebenso `docs: add CLAUDE.md import`; `Co-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>` nicht.
+**Muster ändern:** `ki-muster.txt` ist die einzige Liste. Wer ein Muster ergänzt, ergänzt in `tests/test_ki_hinweise.py` je ein Beispiel, das anschlagen muss, und eines, das durchgehen muss. Die Muster zielen nur auf Identitäten von Werkzeugen: E-Mail-Domains der Anbieter, Bot-Konten, Aufgaben-Links und Zeilen „Generated with …“ am Zeilenanfang. Vornamen von Menschen zählen nie, auch wenn ein Werkzeug so heißt, und ein Produktname allein ist kein Hinweis: `Signed-off-by: Jules Verne <jules@example.org>` geht durch, ebenso `docs: add CLAUDE.md import`; `Co-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>` nicht. Diese Datei ist die einzige Quelle; Repos, die die Liste in der CI brauchen, holen sie von hier statt eine eigene Kopie zu pflegen.
 
 **Tests:**
 

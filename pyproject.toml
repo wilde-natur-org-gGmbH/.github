@@ -1,0 +1,29 @@
+# Packaging for the shared pre-commit hooks in .pre-commit-hooks.yaml.
+# pre-commit installs this repository with "pip install ." (language: python).
+# The hooks use the Python standard library only.
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nala-hooks"
+version = "0.1.0"
+description = "Shared commit-msg hooks of wilde-natur-org-gGmbH: no AI attribution, DCO sign-off."
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+ki-hinweise = "nala_hooks.ki_hinweise:main"
+dco-signoff = "nala_hooks.dco_signoff:main"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["hooks"]
+
+[tool.hatch.build.targets.wheel.sources]
+"hooks" = "nala_hooks"
+
+# Single source of the pattern list: ki-muster.txt at the repository root,
+# shipped inside the package so that the installed hook finds it.
+[tool.hatch.build.targets.wheel.force-include]
+"ki-muster.txt" = "nala_hooks/ki-muster.txt"

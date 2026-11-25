@@ -1,0 +1,100 @@
+# Patterns that must not appear in commit messages, pull request titles and
+# descriptions, issue texts or changelog fragments.
+#
+# Rule: no hints at AI tools and no AI co-authors. The human who opens the
+# pull request is the author and carries the responsibility.
+#
+# Format
+# - One Python regular expression per line.
+# - Every pattern is matched case-insensitively and in multiline mode
+#   (re.IGNORECASE | re.MULTILINE), so "^" anchors at the start of any line.
+# - Lines starting with "#" are comments. The comment block directly above a
+#   pattern is shown as the reason when the pattern matches.
+# - Empty lines are ignored.
+# - Use [ \t] instead of \s inside a line so that a pattern never spans lines.
+#
+# The patterns target attribution, not mentions. A commit such as
+# "docs: add CLAUDE.md import" or a PR that edits copilot-instructions.md must
+# pass; "Co-authored-by: Claude <noreply@anthropic.com>" must fail.
+#
+# Used by the commit-msg hook "ki-hinweise" (hooks/ki_hinweise.py) and by the
+# pull request checks of all repositories.
+
+# ---------------------------------------------------------------------------
+# Trailers naming an AI tool or vendor (Co-authored-by, Signed-off-by, ...)
+# ---------------------------------------------------------------------------
+
+# Trailer naming Claude or Anthropic, e.g. "Co-Authored-By: Claude <noreply@anthropic.com>".
+^[ \t]*(co-authored-by|signed-off-by|assisted-by|generated-by|written-by|created-by|reviewed-by|helped-by|ai-assisted-by)[ \t]*:.*\b(claude|anthropic)\b
+
+# Trailer naming GitHub Copilot or its bot account, e.g. "Co-authored-by: Copilot <...+Copilot@users.noreply.github.com>".
+^[ \t]*(co-authored-by|signed-off-by|assisted-by|generated-by|written-by|created-by|reviewed-by|helped-by|ai-assisted-by)[ \t]*:.*\bcopilot\b
+
+# Trailer naming Cursor, e.g. "Co-authored-by: Cursor Agent <cursoragent@cursor.com>".
+^[ \t]*(co-authored-by|signed-off-by|assisted-by|generated-by|written-by|created-by|reviewed-by|helped-by|ai-assisted-by)[ \t]*:.*\bcursor(agent|[ \t]+agent|\[bot\])?\b
+
+# Trailer naming OpenAI tools: Codex, ChatGPT, GPT models.
+^[ \t]*(co-authored-by|signed-off-by|assisted-by|generated-by|written-by|created-by|reviewed-by|helped-by|ai-assisted-by)[ \t]*:.*\b(codex|chatgpt|openai|gpt-?[0-9])
+
+# Trailer naming Google tools: Gemini, Gemini Code Assist, Jules, Bard.
+^[ \t]*(co-authored-by|signed-off-by|assisted-by|generated-by|written-by|created-by|reviewed-by|helped-by|ai-assisted-by)[ \t]*:.*\b(gemini|jules|bard)\b
+
+# Trailer naming other coding assistants: Devin, Aider, Windsurf, Codeium, Tabnine, Amazon Q, CodeWhisperer, Cody, Cline, Roo Code, Kiro, Continue.
+^[ \t]*(co-authored-by|signed-off-by|assisted-by|generated-by|written-by|created-by|reviewed-by|helped-by|ai-assisted-by)[ \t]*:.*\b(devin|aider|windsurf|codeium|tabnine|amazon[ \t]*q|codewhisperer|cody|cline|roo[ \t]*code|kiro|continue\.dev)\b
+
+# Trailer naming a generic AI author, e.g. "Co-authored-by: AI Assistant" or "Assisted-by: LLM".
+^[ \t]*(co-authored-by|signed-off-by|assisted-by|generated-by|written-by|created-by|reviewed-by|helped-by|ai-assisted-by)[ \t]*:.*\b(ai|ki|llm)\b
+
+# Trailer keys that only exist to declare AI involvement, whatever follows.
+^[ \t]*(ai-assisted-by|generated-by|ai-generated|ai-tool)[ \t]*:
+
+# ---------------------------------------------------------------------------
+# Addresses and bot accounts of AI tools, anywhere in the text
+# ---------------------------------------------------------------------------
+
+# Anthropic addresses, e.g. noreply@anthropic.com.
+@anthropic\.com\b
+
+# Copilot bot accounts, e.g. 198982749+Copilot@users.noreply.github.com, copilot-swe-agent[bot].
+\bcopilot(\[bot\])?@users\.noreply\.github\.com
+\bcopilot-swe-agent\b
+
+# Cursor addresses, e.g. cursoragent@cursor.com.
+@cursor\.(com|sh)\b
+
+# OpenAI addresses.
+@openai\.com\b
+
+# Gemini Code Assist bot account.
+\bgemini-code-assist(\[bot\])?
+
+# Devin, Aider and Codeium accounts and addresses.
+\bdevin-ai-integration(\[bot\])?
+@cognition(-labs)?\.(ai|com)\b
+@aider\.chat\b
+@codeium\.com\b
+
+# ---------------------------------------------------------------------------
+# "Generated with ..." lines and links that tools append
+# ---------------------------------------------------------------------------
+
+# Link that Claude Code appends, e.g. "[Claude Code](https://claude.com/claude-code)".
+\bclaude\.(com|ai)/(claude-)?code\b
+
+# Links to ChatGPT or Codex tasks, e.g. https://chatgpt.com/codex/tasks/...
+\bchatgpt\.com/(codex|s/|share/)
+
+# Links to Jules task pages.
+\bjules\.google(\.com)?/
+
+# "Generated/created/written with|by|using <tool>", English and German, e.g.
+# "Generated with [Claude Code]", "created by GitHub Copilot", "erstellt mit Cursor",
+# "generiert mit Hilfe von ChatGPT". At most one word may sit between the
+# preposition and the tool name ("GitHub Copilot", "OpenAI Codex").
+\b(generated|created|written|authored|co-?authored|made|produced|drafted|assisted|erstellt|generiert|erzeugt|geschrieben|verfasst|entworfen)[ \t]+(with|by|using|via|in|mit[ \t]+hilfe[ \t]+von|mithilfe[ \t]+von|mit|von|durch)[ \t]+[\[(]?([\w.\-]+[ \t]+)?[\[(]?(claude|anthropic|copilot|cursor|codex|chatgpt|openai|gpt-?[0-9]|gemini|jules|bard|windsurf|codeium|devin|aider|tabnine|amazon[ \t]*q|codewhisperer|cody|cline|roo[ \t]*code|kiro)\b
+
+# The same with a generic AI term, e.g. "generated by AI", "erstellt mit KI", "written with an LLM".
+\b(generated|created|written|authored|made|produced|drafted|assisted|erstellt|generiert|erzeugt|geschrieben|verfasst|entworfen)[ \t]+(with|by|using|via|mit|von|durch)[ \t]+(an?[ \t]+|einer?[ \t]+)?(ai|ki|llm|künstlicher?[ \t]+intelligenz)\b
+
+# Robot emoji at the start of a line as an origin marker, e.g. "🤖 Generated with ...".
+^[ \t>*_\-]*🤖

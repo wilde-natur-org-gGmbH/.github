@@ -1,0 +1,19 @@
+# Hooks that other repositories use with "repo: https://github.com/wilde-natur-org-gGmbH/.github".
+# Example configuration: pre-commit/beispiel-config.yaml
+- id: ki-hinweise
+  name: no AI attribution in commit message
+  description: "Rejects AI co-author trailers and 'Generated with ...' lines (patterns in ki-muster.txt)."
+  entry: ki-hinweise --commit-msg
+  language: python
+  stages: [commit-msg]
+  always_run: true
+  minimum_pre_commit_version: "3.2.0"
+
+- id: dco-signoff
+  name: DCO sign-off in commit message
+  description: "Requires a 'Signed-off-by: Name <email>' trailer that matches the author (git commit -s)."
+  entry: dco-signoff
+  language: python
+  stages: [commit-msg]
+  always_run: true
+  minimum_pre_commit_version: "3.2.0"

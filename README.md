@@ -26,7 +26,8 @@ Dieses Repo ist **öffentlich**, weil GitHub Standarddateien der Organisation nu
 | `.pre-commit-hooks.yaml`, `hooks/`, `pyproject.toml` | gemeinsame `pre-commit`-Hooks | Repos, die sie in ihrer `.pre-commit-config.yaml` einbinden |
 | `pre-commit/beispiel-config.yaml` | Beispiel, wie ein Repo die Hooks kombiniert | Vorlage zum Kopieren |
 | `renovate-config.json` | gemeinsames Renovate-Preset | Repos, die es in ihrer Renovate-Konfiguration erweitern |
-| `LICENSE.md` | Stand der Lizenzfrage | dieses Repo |
+| `LICENSE.md` | Stand der Lizenzfrage und Vorschlag für dieses Repo | dieses Repo |
+| `.pre-commit-config.yaml`, `.markdownlint.jsonc`, `.github/workflows/ci.yml` | Prüfungen dieses Repos: Tests der Hooks, gitleaks, markdownlint, offene Platzhalter | dieses Repo |
 
 **Wann GitHub die Standarddateien nimmt:** Nur wenn das jeweilige Repo selbst keine Datei dieser Art hat. Die Issue-Formulare gelten als Ganzes: Hat ein Repo einen eigenen Ordner `.github/ISSUE_TEMPLATE`, sieht es keines der Formulare von hier. `CONTRIBUTING.md` in `nala-ai-web` und `nala-infrastructure` ergänzt diese Datei und verweist am Anfang hierher.
 
@@ -62,7 +63,17 @@ echo "$PR_TITLE" | python hooks/ki_hinweise.py -
 
 Rückgabewert 0 heißt ohne Befund, 1 heißt Treffer; die Treffer stehen mit Zeile und Grund auf stderr.
 
-**Muster ändern:** `ki-muster.txt` ist die einzige Liste. Wer ein Muster ergänzt, ergänzt in `tests/test_ki_hinweise.py` je ein Beispiel, das anschlagen muss, und eines, das durchgehen muss. Die Muster zielen auf Herkunftsangaben, nicht auf Erwähnungen: `docs: add CLAUDE.md import` geht durch, `Co-authored-by: Claude <…>` nicht.
+**Was der Hook `dco-signoff` selbst ausnimmt und was die CI übernimmt.** Ein `commit-msg`-Hook sieht nur die Nachricht und den Autor, nicht den PR. Deshalb sind die Ausnahmen aufgeteilt:
+
+| Fall | Wer entscheidet | Regel |
+|---|---|---|
+| Commits der Bots Renovate und `github-actions[bot]` | Hook (über die Autor-Adresse) und CI | keine Zeile `Signed-off-by` nötig |
+| Merge-Commits, `fixup!`, `squash!`, `amend!` | Hook | ausgenommen; sie landen nicht in dieser Form auf einem geschützten Branch |
+| Release-PRs (`release/*` oder `develop` nach `master`) und Hotfix-PRs | CI-Prüfung des jeweiligen Repos | nur der PR-Titel wird geprüft; die Commits wurden schon geprüft, als sie nach `develop` kamen |
+| PRs, die vor der Einführung der Regel geöffnet wurden | CI-Prüfung des jeweiligen Repos | nur der PR-Titel |
+| Reverts | niemand | keine Ausnahme; lokal mit `git revert -s` erzeugen, der Hook erklärt das bei einem `Revert "…"` ohne Zeile |
+
+**Muster ändern:** `ki-muster.txt` ist die einzige Liste. Wer ein Muster ergänzt, ergänzt in `tests/test_ki_hinweise.py` je ein Beispiel, das anschlagen muss, und eines, das durchgehen muss. Die Muster zielen nur auf Identitäten von Werkzeugen: Adressen der Anbieter, Bot-Konten, Produktnamen, die keine Vornamen sind, und Zeilen „Generated with …“. Vornamen von Menschen zählen nie, auch wenn ein Werkzeug so heißt: `Signed-off-by: Jules Verne <jules@example.org>` geht durch, ebenso `docs: add CLAUDE.md import`; `Co-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>` nicht.
 
 **Tests:**
 
@@ -107,17 +118,27 @@ Ein Repo übernimmt das Preset in seiner `renovate.json`:
 - Für Sicherheits-PRs sind Dependency Graph und Dependabot Alerts eingeschaltet, und die Renovate-App darf Dependabot Alerts lesen. Die Version-Updates von Dependabot bleiben aus.
 - Ein Sicherheits-PR trägt bewusst nicht `no-changelog`. Die Changelog-Prüfung verlangt also ein Fragment, das ein Mensch vor dem Merge ergänzt.
 
-## Offene Platzhalter
+## Vor der Veröffentlichung ausfüllen
 
-Vor der Veröffentlichung zu füllen; alle sind im Text mit `[OFFEN: …]` markiert.
+Dieses Repo wird öffentlich. Vorher muss alles in dieser Liste erledigt sein; die Prüfung `placeholders` in der CI schlägt fehl, solange irgendwo im Repo `[OFFEN` oder `TODO` steht. Diese Liste ist vollständig: Jeder Platzhalter im Repo steht hier mit Datei und Zuständigkeit.
 
-- [ ] Project Owner — Kontaktadresse für den Verhaltenskodex (`CODE_OF_CONDUCT.md`)
-- [ ] Project Owner — Adresse für Sicherheitsmeldungen und Antwortfristen bestätigen (`SECURITY.md`)
-- [ ] Project Owner — öffentlicher Kontaktweg der Organisation (`SUPPORT.md`, `profile/README.md`)
-- [ ] Tech Lead — Link auf den Leitfaden „Arbeiten mit unseren Repos“ im Handbuch (`CONTRIBUTING.md`)
-- [ ] Tech Lead — Tag oder Commit-SHA dieses Repos als `rev` in `pre-commit/beispiel-config.yaml`
-- [ ] Project Owner — Lizenz festlegen (`LICENSE.md`)
+| Platzhalter | Datei | Zuständig |
+|---|---|---|
+| Funktionsadresse für Meldungen zum Verhaltenskodex | `CODE_OF_CONDUCT.md`, Abschnitt „Durchsetzung“ | Project Owner |
+| Lizenz des übernommenen Textes des Verhaltenskodex bestätigen oder einen Kodex mit ausdrücklicher Lizenz wählen | `CODE_OF_CONDUCT.md`, Kommentar am Anfang | Tech Lead |
+| Funktionsadresse für Sicherheitsmeldungen | `SECURITY.md`, „So meldest du“ | Project Owner |
+| Fristen für Eingangsbestätigung (Vorschlag 5 Werktage) und erste Einschätzung (Vorschlag 10 Werktage) | `SECURITY.md`, „Was danach passiert“ | Project Owner |
+| Öffentlicher Kontaktweg der Organisation | `SUPPORT.md`, `profile/README.md` | Project Owner |
+| Reicht das DCO für Beiträge, die vor der Lizenzwahl entstehen? | `LICENSE.md`, „Beiträge bis dahin“ | Project Owner |
+| Tag `v0.1.0` dieses Repos anlegen und seinen Commit-SHA als `rev` eintragen | `pre-commit/beispiel-config.yaml` | Tech Lead |
+
+Dazu kommen Schritte ohne Platzhalter im Text:
+
+- [ ] Project Owner — Lizenz für dieses Repo entscheiden; der Vorschlag steht in [`LICENSE.md`](LICENSE.md) (MIT für Code, CC BY 4.0 für Texte), danach die dort genannten Schritte.
+- [ ] Tech Lead — „Private vulnerability reporting“ in diesem Repo und in jedem weiteren öffentlichen Repo einschalten (Settings → Code security). Ohne diese Einstellung fehlt die Schaltfläche „Report a vulnerability“, auf die `SECURITY.md` verweist.
+- [ ] Tech Lead — CI dieses Repos grün, auch `placeholders`.
+- [ ] Tech Lead — diesen Abschnitt entfernen.
 
 ## Lizenz
 
-Noch nicht festgelegt, siehe [`LICENSE.md`](LICENSE.md).
+Noch nicht festgelegt. Der Vorschlag für dieses Repo steht in [`LICENSE.md`](LICENSE.md); er gilt erst, wenn der Project Owner ihn bestätigt.

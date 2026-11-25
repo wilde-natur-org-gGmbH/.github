@@ -92,7 +92,7 @@ Jeder neue Commit trägt die Zeile `Signed-off-by: Vorname Nachname <adresse>`. 
 | Titel | Conventional Commits auf Englisch, wie oben. Er wird beim Squash zur Commit-Nachricht. |
 | Beschreibung | Deutsch, nach der Vorlage: Worum es geht (ein Satz, verständlich ohne Technikwissen), was sich für Nutzer ändert, wie getestet wurde, Auswirkungen. Bei Änderungen an der Oberfläche ein Screenshot. |
 | Auswirkungen | Jedes Kästchen der Vorlage wird bewusst gesetzt oder leer gelassen. Für jedes gesetzte Kästchen steht eine Zeile Beschreibung darunter. Daraus entsteht der Abschnitt „Was sich nicht ändert“ der Release Notes. |
-| Changelog | Jeder PR bringt ein Fragment mit (`changie new`), geschrieben auf Ebene der User Story: „Geräte lassen sich umbenennen“, nicht „PUT /devices ergänzt“. Ausnahme ist das Label `kein-changelog` für CI, Umbauten ohne Wirkung und Abhängigkeits-Updates ohne Sicherheitsbezug. |
+| Changelog | Jeder PR bringt ein Fragment mit (`changie new`), geschrieben auf Ebene der User Story: „Geräte lassen sich umbenennen“, nicht „PUT /devices ergänzt“. Ausnahme ist das Label `no-changelog` für CI, Umbauten ohne Wirkung und Abhängigkeits-Updates ohne Sicherheitsbezug. |
 | Doku | In der Vorlage ist „Doku angepasst“ oder „Doku nicht nötig“ angekreuzt. |
 | Größe | Richtwert unter 400 geänderten Zeilen ohne generierte Dateien. Größere PRs begründen das in der Beschreibung. |
 | Entwurf | Unfertiges ist ein Draft. Der Review beginnt erst nach „Ready for review“. |
@@ -110,7 +110,7 @@ Ein Issue ist erledigt, wenn alles davon zutrifft:
 - [ ] Titel und alle Commits folgen Conventional Commits und tragen `Signed-off-by`.
 - [ ] Alle Pflicht-Prüfungen sind grün, auch Tests, Lint und Sicherheitsprüfungen.
 - [ ] Neue oder geänderte Logik ist getestet; ein behobener Fehler hat einen Test, der ihn vorher gezeigt hat.
-- [ ] Ein Changelog-Fragment liegt bei, oder der PR trägt begründet `kein-changelog`.
+- [ ] Ein Changelog-Fragment liegt bei, oder der PR trägt begründet `no-changelog`.
 - [ ] Die Auswirkungen sind in der PR-Beschreibung angegeben.
 - [ ] Die Doku ist angepasst, oder sie ist nachweislich nicht betroffen.
 - [ ] Review oder Selbstreview ist abgeschlossen, alle Gespräche im PR sind aufgelöst.

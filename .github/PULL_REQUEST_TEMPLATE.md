@@ -33,7 +33,7 @@ Closes #
 ## Changelog-Fragment
 
 - [ ] Fragment unter `.changes/unreleased/` angelegt (`changie new`), in den Worten der User Story
-- [ ] Nicht nötig, Label `kein-changelog` gesetzt (CI, Umbau ohne Wirkung, Abhängigkeits-Update ohne Sicherheitsbezug)
+- [ ] Nicht nötig, Label `no-changelog` gesetzt (CI, Umbau ohne Wirkung, Abhängigkeits-Update ohne Sicherheitsbezug)
 
 ## Doku
 

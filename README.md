@@ -92,18 +92,18 @@ Ein Repo übernimmt das Preset in seiner `renovate.json`:
 | Automatischer Merge | Minor und Patch bei Entwicklungsabhängigkeiten (npm `devDependencies`, `requirements-dev*.txt`), GitHub Actions, pre-commit-Hooks und Lock-Datei-Pflege, sobald die Pflicht-Prüfungen grün sind. Major nie. |
 | Festnageln | GitHub Actions und Docker-Images auf Digest (`helpers:pinGitHubActionDigests`, `docker:pinDigests`) |
 | Lock-Dateien | Pflege einmal im Monat (`:maintainLockFilesMonthly`, am Monatsersten vor 4 Uhr) |
-| Sicherheitslücken | sofort, außerhalb des Zeitplans, Typ `fix(deps)`, Labels `abhaengigkeiten` und `sicherheit` |
+| Sicherheitslücken | sofort, außerhalb des Zeitplans, Typ `fix(deps)`, Labels `dependencies` und `security` |
 | Übersicht | Dependency Dashboard als Issue |
-| Labels | `abhaengigkeiten`, `kein-changelog` |
+| Labels | `dependencies`, `no-changelog` |
 | Commits | `chore(deps): …` (`:semanticCommits`) |
 
 **Voraussetzungen im Repo, sonst greift das Preset nicht wie beschrieben:**
 
 - Der Branch `develop` existiert. Ein Repo ohne `develop` setzt in seiner `renovate.json` zusätzlich `"baseBranchPatterns": ["$default"]`.
-- Die Labels `abhaengigkeiten`, `kein-changelog` und `sicherheit` existieren.
+- Die Labels `dependencies`, `no-changelog` und `security` existieren.
 - Das Ruleset verlangt grüne Pflicht-Prüfungen. Ohne sie könnte GitHub einen Renovate-PR auch bei roter CI automatisch mergen (Renovate-Doku zu `automerge`, geprüft am 25.11.2026).
 - Für Sicherheits-PRs sind Dependency Graph und Dependabot Alerts eingeschaltet, und die Renovate-App darf Dependabot Alerts lesen. Die Version-Updates von Dependabot bleiben aus.
-- Ein Sicherheits-PR trägt bewusst nicht `kein-changelog`. Die Changelog-Prüfung verlangt also ein Fragment, das ein Mensch vor dem Merge ergänzt.
+- Ein Sicherheits-PR trägt bewusst nicht `no-changelog`. Die Changelog-Prüfung verlangt also ein Fragment, das ein Mensch vor dem Merge ergänzt.
 
 ## Offene Platzhalter
 

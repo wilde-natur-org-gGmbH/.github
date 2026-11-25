@@ -12,10 +12,10 @@
   ],
   "baseBranchPatterns": ["develop"],
   "schedule": ["* 20-23 * * 0", "* 0-5 * * 1"],
-  "labels": ["abhaengigkeiten", "kein-changelog"],
+  "labels": ["dependencies", "no-changelog"],
   "dependencyDashboard": {
     "enabled": true,
-    "labels": ["abhaengigkeiten"]
+    "labels": ["dependencies"]
   },
   "pre-commit": {
     "enabled": true
@@ -26,7 +26,7 @@
   },
   "vulnerabilityAlerts": {
     "enabled": true,
-    "labels": ["abhaengigkeiten", "sicherheit"],
+    "labels": ["dependencies", "security"],
     "semanticCommitType": "fix"
   },
   "packageRules": [

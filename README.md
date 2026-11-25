@@ -101,11 +101,12 @@ Ein Repo übernimmt das Preset in seiner `renovate.json`:
 |---|---|
 | Ziel-Branch | `baseBranchPatterns: ["develop"]` (früher `baseBranches`) |
 | Zeitplan | Sonntag 20 Uhr bis Montag 6 Uhr, Zeitzone Europe/Berlin; landet vor dem Showcase am Montag |
-| Gruppen | Minor und Patch je Ökosystem in einem PR: npm, pip, GitHub Actions, Docker, OpenTofu-Provider, Ansible Galaxy, pre-commit-Hooks. Entwicklungsabhängigkeiten bilden eine eigene Gruppe, damit sie automatisch gemergt werden können. |
+| Gruppen | Minor und Patch je Ökosystem in einem PR: npm, pip, GitHub Actions, Docker, OpenTofu-Provider, Ansible Galaxy, pre-commit-Hooks. Entwicklungsabhängigkeiten bilden eine eigene Gruppe, damit sie automatisch gemergt werden können. Die Gruppennamen sind schlichte englische Wörter ohne Klammern und Umlaute (zum Beispiel `npm dev minor and patch`), damit Branch-Namen und PR-Titel sauber bleiben. |
+| Wartezeit | Eine neue Version wird erst vorgeschlagen, wenn sie mindestens drei Tage alt ist (`minimumReleaseAge`). Sicherheitsupdates warten nicht. |
 | Automatischer Merge | Minor und Patch bei Entwicklungsabhängigkeiten (npm `devDependencies`, `requirements-dev*.txt`), GitHub Actions, pre-commit-Hooks und Lock-Datei-Pflege, sobald die Pflicht-Prüfungen grün sind. Major nie. |
 | Festnageln | GitHub Actions und Docker-Images auf Digest (`helpers:pinGitHubActionDigests`, `docker:pinDigests`) |
 | Lock-Dateien | Pflege einmal im Monat (`:maintainLockFilesMonthly`, am Monatsersten vor 4 Uhr) |
-| Sicherheitslücken | sofort, außerhalb des Zeitplans, Typ `fix(deps)`, Labels `dependencies` und `security` |
+| Sicherheitslücken | sofort, außerhalb des Zeitplans und ohne Wartezeit, Typ `fix(deps)`, Labels `dependencies` und `security`. Quellen: die Dependabot-Alerts des Repos (`vulnerabilityAlerts`) und zusätzlich die Datenbank osv.dev (`osvVulnerabilityAlerts`; in Renovate 44 als experimentell markiert) |
 | Übersicht | Dependency Dashboard als Issue |
 | Labels | `dependencies`, `no-changelog` |
 | Commits | `chore(deps): …` (`:semanticCommits`) |
@@ -115,7 +116,7 @@ Ein Repo übernimmt das Preset in seiner `renovate.json`:
 - Der Branch `develop` existiert. Ein Repo ohne `develop` setzt in seiner `renovate.json` zusätzlich `"baseBranchPatterns": ["$default"]`.
 - Die Labels `dependencies`, `no-changelog` und `security` existieren.
 - Das Ruleset verlangt grüne Pflicht-Prüfungen. Ohne sie könnte GitHub einen Renovate-PR auch bei roter CI automatisch mergen (Renovate-Doku zu `automerge`, geprüft am 25.11.2026).
-- Für Sicherheits-PRs sind Dependency Graph und Dependabot Alerts eingeschaltet, und die Renovate-App darf Dependabot Alerts lesen. Die Version-Updates von Dependabot bleiben aus.
+- Für Sicherheits-PRs sind Dependency Graph und Dependabot Alerts im Repo eingeschaltet, und die Renovate-App darf Dependabot Alerts lesen. `vulnerabilityAlerts` wirkt nur mit eingeschalteten Dependabot Alerts; sie werden beim Einrichten jedes Repos eingeschaltet. Die Version-Updates von Dependabot bleiben aus.
 - Ein Sicherheits-PR trägt bewusst nicht `no-changelog`. Die Changelog-Prüfung verlangt also ein Fragment, das ein Mensch vor dem Merge ergänzt.
 
 ## Vor der Veröffentlichung ausfüllen

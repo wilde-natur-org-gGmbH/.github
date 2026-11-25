@@ -10,12 +10,24 @@
     "docker:pinDigests",
     ":maintainLockFilesMonthly"
   ],
-  "baseBranchPatterns": ["develop"],
-  "schedule": ["* 20-23 * * 0", "* 0-5 * * 1"],
-  "labels": ["dependencies", "no-changelog"],
+  "baseBranchPatterns": [
+    "develop"
+  ],
+  "schedule": [
+    "* 20-23 * * 0",
+    "* 0-5 * * 1"
+  ],
+  "labels": [
+    "dependencies",
+    "no-changelog"
+  ],
+  "minimumReleaseAge": "3 days",
+  "osvVulnerabilityAlerts": true,
   "dependencyDashboard": {
     "enabled": true,
-    "labels": ["dependencies"]
+    "labels": [
+      "dependencies"
+    ]
   },
   "pre-commit": {
     "enabled": true
@@ -26,79 +38,141 @@
   },
   "vulnerabilityAlerts": {
     "enabled": true,
-    "labels": ["dependencies", "security"],
-    "semanticCommitType": "fix"
+    "labels": [
+      "dependencies",
+      "security"
+    ],
+    "semanticCommitType": "fix",
+    "minimumReleaseAge": null
   },
   "packageRules": [
     {
-      "description": "Commit type chore(deps) for every update; overrides fix(deps) for production dependencies from config:recommended. Security fixes use fix(deps) via vulnerabilityAlerts.",
-      "matchPackageNames": ["*"],
+      "description": "Commit type chore(deps) for every update; overrides fix(deps) for production dependencies from config:recommended. Security fixes use fix(deps) via vulnerabilityAlerts. Group names are plain ASCII words so that branch names and PR titles stay clean.",
+      "matchPackageNames": [
+        "*"
+      ],
       "semanticCommitType": "chore",
       "semanticCommitScope": "deps"
     },
     {
       "description": "npm: minor and patch of runtime dependencies in one PR, merged by hand",
-      "matchCategories": ["js"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "npm (minor und patch)"
+      "matchCategories": [
+        "js"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "npm runtime minor and patch"
     },
     {
       "description": "npm: minor and patch of devDependencies in one PR, merged automatically when CI is green",
-      "matchCategories": ["js"],
-      "matchDepTypes": ["devDependencies"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "npm-Entwicklungsabhängigkeiten (minor und patch)",
+      "matchCategories": [
+        "js"
+      ],
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "npm dev minor and patch",
       "automerge": true
     },
     {
       "description": "Python: minor and patch of runtime dependencies in one PR, merged by hand",
-      "matchCategories": ["python"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "pip (minor und patch)"
+      "matchCategories": [
+        "python"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "pip runtime minor and patch"
     },
     {
       "description": "Python: minor and patch of development requirements in one PR, merged automatically when CI is green",
-      "matchCategories": ["python"],
-      "matchFileNames": ["**/requirements-dev*.txt"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "pip-Entwicklungsabhängigkeiten (minor und patch)",
+      "matchCategories": [
+        "python"
+      ],
+      "matchFileNames": [
+        "**/requirements-dev*.txt"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "pip dev minor and patch",
       "automerge": true
     },
     {
       "description": "GitHub Actions: minor, patch and digest updates in one PR, merged automatically when CI is green",
-      "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
-      "groupName": "GitHub Actions (minor und patch)",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pin",
+        "pinDigest"
+      ],
+      "groupName": "github actions",
       "automerge": true
     },
     {
       "description": "pre-commit hooks are development tools: minor and patch in one PR, merged automatically when CI is green",
-      "matchManagers": ["pre-commit"],
-      "matchUpdateTypes": ["minor", "patch", "digest"],
-      "groupName": "pre-commit-Hooks (minor und patch)",
+      "matchManagers": [
+        "pre-commit"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "pre-commit hooks",
       "automerge": true
     },
     {
       "description": "Docker images (Dockerfile, Compose): minor, patch and digest updates in one PR, merged by hand",
-      "matchCategories": ["docker"],
-      "matchUpdateTypes": ["minor", "patch", "digest"],
-      "groupName": "Docker-Images (minor und patch)"
+      "matchCategories": [
+        "docker"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "docker images"
     },
     {
       "description": "OpenTofu providers and modules: minor and patch in one PR, merged by hand",
-      "matchCategories": ["terraform"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "OpenTofu-Provider (minor und patch)"
+      "matchCategories": [
+        "terraform"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "opentofu providers"
     },
     {
       "description": "Ansible Galaxy roles and collections: minor and patch in one PR, merged by hand",
-      "matchManagers": ["ansible-galaxy"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "Ansible Galaxy (minor und patch)"
+      "matchManagers": [
+        "ansible-galaxy"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "ansible galaxy"
     },
     {
       "description": "Major updates always get their own PR and are merged by hand",
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "automerge": false
     }
   ]

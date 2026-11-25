@@ -9,6 +9,8 @@ Gemeinsame Regeln, Vorlagen und Werkzeuge für alle Repos der wilde-natur.org gG
 
 Dieses Repo ist **öffentlich**, weil GitHub Standarddateien der Organisation nur aus einem öffentlichen `.github`-Repo übernimmt. Hier steht deshalb nur Allgemeines: keine Namen von Servern, Konten oder Schlüsseln, keine internen Abläufe über das hinaus, was jemand für einen Beitrag wissen muss. Internes gehört ins Handbuch (`nala-handbook`).
 
+**Keine Issues mit personenbezogenen Daten in diesem Repo.** Aufnahme und Abschied von Teammitgliedern, Zugänge und Kontaktdaten gehören in das private Repo `nala-handbook`; die Formulare „Onboarding“ und „Offboarding“ liegen deshalb dort und nicht hier.
+
 ## Inhalt
 
 | Datei | Wofür | Wo sie wirkt |
@@ -18,7 +20,7 @@ Dieses Repo ist **öffentlich**, weil GitHub Standarddateien der Organisation nu
 | `CODE_OF_CONDUCT.md` | Verhaltenskodex (Contributor Covenant 2.1, deutsch) | jedes Repo ohne eigene Datei |
 | `SECURITY.md` | vertraulicher Meldeweg für Sicherheitslücken | jedes Repo ohne eigene Datei |
 | `SUPPORT.md` | wohin welche Frage gehört | jedes Repo ohne eigene Datei |
-| `.github/ISSUE_TEMPLATE/` | Formulare „Fehler“, „Vorschlag“, „Onboarding“, „Offboarding“ und `config.yml` | jedes Repo ohne eigenen Ordner `.github/ISSUE_TEMPLATE` |
+| `.github/ISSUE_TEMPLATE/` | Formulare „Fehler“ und „Vorschlag“ und `config.yml` | jedes Repo ohne eigenen Ordner `.github/ISSUE_TEMPLATE` |
 | `.github/PULL_REQUEST_TEMPLATE.md` | PR-Vorlage mit Abschnitt „Auswirkungen“ | jedes Repo ohne eigene Vorlage |
 | `ki-muster.txt` | verbotene KI-Hinweise in Commits und Texten, ein regulärer Ausdruck je Zeile | Hook `ki-hinweise` und Prüfungen in der CI |
 | `.pre-commit-hooks.yaml`, `hooks/`, `pyproject.toml` | gemeinsame `pre-commit`-Hooks | Repos, die sie in ihrer `.pre-commit-config.yaml` einbinden |

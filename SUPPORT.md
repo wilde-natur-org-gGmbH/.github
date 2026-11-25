@@ -17,9 +17,6 @@ Hier steht, wohin welche Frage gehört. Bitte keine Zugangsdaten und keine perso
 
 ## Für Mitglieder des Teams
 
-1. **Erst im Handbuch nachsehen.** Das Handbuch (`nala-handbook`) beantwortet Fragen zu Einstieg, Arbeitsweise, Architektur, Betrieb und Zugängen.
-2. **Findest du dort keine Antwort, ist das eine Lücke in der Doku.** Leg im Repo `nala-handbook` ein Issue an, das die Frage nennt. So bekommt der Nächste die Antwort ohne Nachfrage.
-3. **Für die Antwort selbst:** Frag im Issue oder PR, um den es geht, oder bring die Frage in den Teamtermin am Mittwoch oder den Showcase am Montag mit. Antworten, die für andere nützlich sind, landen danach im Handbuch.
-4. **Zugänge** zu Trello, Servern und Cloud-Konten vergibt nicht jeder. Wer welchen Zugang vergibt, steht im Handbuch unter „Zugänge“; beantragt wird er über das Issue-Formular „Onboarding“.
+Abläufe, Zugänge und Ansprechpartner des Teams stehen im internen Handbuch (`nala-handbook`, nur für Mitglieder sichtbar). Eine Frage, die es nicht beantwortet, wird dort ein Issue.
 
 Chatgruppen sind kein Ort für Entscheidungen oder Wissen, das bleiben soll. Was dort geklärt wird, gehört anschließend in ein Issue, einen PR oder das Handbuch.

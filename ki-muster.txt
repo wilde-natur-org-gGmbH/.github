@@ -1,12 +1,16 @@
-# Patterns for AI tool hints and AI co-authors (ADR-0006, decision of
-# 25.11.2026): no hints at AI tools and no AI co-authors in commit messages,
+# Patterns for AI tool hints and AI co-authors: no hints at AI tools and
+# no AI co-authors in commit messages,
 # pull request titles and descriptions, issue texts, changelog fragments and
 # release notes. The human who opens the pull request is the author.
 #
-# Single source of truth. The commit-msg hook "ki-hinweise"
-# (hooks/ki_hinweise.py) and the pull request checks of all repositories read
-# this file. Repositories that need it in CI fetch it from here instead of
-# keeping their own copy.
+# Master list. The commit-msg hook "ki-hinweise" (hooks/ki_hinweise.py)
+# reads this file. A repository that needs the list in its own CI keeps a
+# reviewed copy, so that a change here never moves under a running check.
+# Such a copy names this file in its header and keeps the pattern lines
+# identical; a change to the pattern lines goes into every copy, with one
+# pull request per repository. Compare the pattern lines of a copy with
+#   diff <(grep -v '^#' ki-muster.txt | sed '/^$/d') \
+#        <(grep -v '^#' <copy> | sed '/^$/d')
 #
 # Format: one regular expression per line, matched case-insensitively and in
 # multiline mode (Python re.IGNORECASE | re.MULTILINE, JavaScript flags

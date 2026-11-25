@@ -33,12 +33,13 @@ Dieses Repo ist **öffentlich**, weil GitHub Standarddateien der Organisation nu
 
 ## Gemeinsame Hooks
 
-Zwei Hooks für die Stufe `commit-msg`. Beide nutzen nur die Python-Standardbibliothek.
+Drei Hooks für die Stufe `commit-msg`. Alle nutzen nur die Python-Standardbibliothek.
 
 | Hook-ID | Programm | Prüft |
 |---|---|---|
 | `ki-hinweise` | `hooks/ki_hinweise.py` | Die Commit-Nachricht enthält keinen Treffer aus `ki-muster.txt`: keine KI-Mitautoren, keine Zeilen „Generated with …“. |
 | `dco-signoff` | `hooks/dco_signoff.py` | Die Nachricht trägt `Signed-off-by: Name <adresse>`, und eine dieser Zeilen passt zur Autor-Adresse. |
+| `revert-nachricht` | `hooks/revert_nachricht.py` | Die Kopfzeile ist nicht die Standardnachricht `Revert "…"` von `git revert`. Steht sie noch da, erklärt der Hook, wie `git commit --amend -s` sie in `revert(<bereich>): <titel>` ändert, und schlägt die neue Zeile vor. `git revert` selbst ruft keine `commit-msg`-Hooks auf; der Hook greift beim Nachbessern. |
 
 Einbinden in der `.pre-commit-config.yaml` eines Repos:
 
@@ -50,6 +51,7 @@ repos:
     hooks:
       - id: ki-hinweise
       - id: dco-signoff
+      - id: revert-nachricht
 ```
 
 Ein vollständiges Beispiel mit Conventional Commits, gitleaks und Lintern je Sprache steht in [`pre-commit/beispiel-config.yaml`](pre-commit/beispiel-config.yaml).
@@ -69,11 +71,11 @@ Rückgabewert 0 heißt ohne Befund, 1 heißt Treffer; die Treffer stehen mit Zei
 |---|---|---|
 | Commits der Bots Renovate und `github-actions[bot]` | Hook (über die Autor-Adresse) und CI | keine Zeile `Signed-off-by` nötig |
 | Merge-Commits, `fixup!`, `squash!`, `amend!` | Hook | ausgenommen; sie landen nicht in dieser Form auf einem geschützten Branch |
-| Release-PRs (`release/*` oder `develop` nach `master`) und Hotfix-PRs | CI-Prüfung des jeweiligen Repos | nur der PR-Titel wird geprüft; die Commits wurden schon geprüft, als sie nach `develop` kamen |
+| Release-PRs (`release/*` oder `develop` nach `master`) und Hotfix-PRs, auch ein Rollback von `hotfix/revert-<thema>` | CI-Prüfung des jeweiligen Repos | nur der PR-Titel wird geprüft; die Commits kommen im Release oder im Cherry-Pick-PR nach `develop` durch die volle Prüfung |
 | PRs, die vor der Einführung der Regel geöffnet wurden | CI-Prüfung des jeweiligen Repos | nur der PR-Titel |
-| Reverts | niemand | keine Ausnahme; lokal mit `git revert -s` erzeugen, der Hook erklärt das bei einem `Revert "…"` ohne Zeile |
+| Reverts | niemand | keine Ausnahme; lokal mit `git revert -s --no-edit <sha>` erzeugen, danach `git commit --amend -s` mit der Kopfzeile `revert(<bereich>): <titel>`. `dco-signoff` erklärt das bei einem `Revert "…"` ohne Zeile, `revert-nachricht` bei einer stehen gebliebenen Standardzeile |
 
-**Muster ändern:** `ki-muster.txt` ist die einzige Liste. Wer ein Muster ergänzt, ergänzt in `tests/test_ki_hinweise.py` je ein Beispiel, das anschlagen muss, und eines, das durchgehen muss. Die Muster zielen nur auf Identitäten von Werkzeugen: E-Mail-Domains der Anbieter, Bot-Konten, Aufgaben-Links und Zeilen „Generated with …“ am Zeilenanfang. Vornamen von Menschen zählen nie, auch wenn ein Werkzeug so heißt, und ein Produktname allein ist kein Hinweis: `Signed-off-by: Jules Verne <jules@example.org>` geht durch, ebenso `docs: add CLAUDE.md import`; `Co-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>` nicht. Diese Datei ist die einzige Quelle; Repos, die die Liste in der CI brauchen, holen sie von hier statt eine eigene Kopie zu pflegen.
+**Muster ändern:** `ki-muster.txt` ist die einzige Liste. Wer ein Muster ergänzt, ergänzt in `tests/test_ki_hinweise.py` je ein Beispiel, das anschlagen muss, und eines, das durchgehen muss. Die Muster zielen nur auf Identitäten von Werkzeugen: E-Mail-Domains der Anbieter, Bot-Konten, Aufgaben-Links und Zeilen „Generated with …“ am Zeilenanfang. Vornamen von Menschen zählen nie, auch wenn ein Werkzeug so heißt, und ein Produktname allein ist kein Hinweis: `Signed-off-by: Jules Verne <jules@example.org>` geht durch, ebenso `docs: add CLAUDE.md import`; `Co-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>` nicht. Diese Datei ist die Vorlage für alle Repos. Ein Repo, das die Liste in seiner CI braucht, hält eine eigene, dort geprüfte Kopie, damit eine Änderung hier keine laufende Prüfung verschiebt. Eine Änderung an den Musterzeilen geht deshalb in jedes dieser Repos mit eigenem PR, und die Musterzeilen bleiben überall gleich; die Kopie nennt in ihrem Kopf, wie man sie mit dieser Datei vergleicht.
 
 **Tests:**
 
@@ -82,7 +84,7 @@ py -m unittest        # Windows
 python -m unittest    # Linux, macOS, Dev-Container
 ```
 
-**Wie `pre-commit` die Hooks installiert:** Mit `pip install .` aus diesem Repo. `pyproject.toml` baut daraus das Paket `nala_hooks` mit den Befehlen `ki-hinweise` und `dco-signoff` und legt `ki-muster.txt` in das Paket, damit der installierte Hook dieselbe Liste liest.
+**Wie `pre-commit` die Hooks installiert:** Mit `pip install .` aus diesem Repo. `pyproject.toml` baut daraus das Paket `nala_hooks` mit den Befehlen `ki-hinweise`, `dco-signoff` und `revert-nachricht` und legt `ki-muster.txt` in das Paket, damit der installierte Hook dieselbe Liste liest.
 
 ## Renovate-Preset
 
@@ -117,7 +119,7 @@ Ein Repo übernimmt das Preset in seiner `renovate.json`:
 - Die Labels `dependencies`, `no-changelog` und `security` existieren.
 - Das Ruleset verlangt grüne Pflicht-Prüfungen. Ohne sie könnte GitHub einen Renovate-PR auch bei roter CI automatisch mergen (Renovate-Doku zu `automerge`, geprüft am 25.11.2026).
 - Für Sicherheits-PRs sind Dependency Graph und Dependabot Alerts im Repo eingeschaltet, und die Renovate-App darf Dependabot Alerts lesen. `vulnerabilityAlerts` wirkt nur mit eingeschalteten Dependabot Alerts; sie werden beim Einrichten jedes Repos eingeschaltet. Die Version-Updates von Dependabot bleiben aus.
-- Ein Sicherheits-PR trägt bewusst nicht `no-changelog`. Die Changelog-Prüfung verlangt also ein Fragment, das ein Mensch vor dem Merge ergänzt.
+- Ein Sicherheits-PR trägt bewusst nicht `no-changelog`. Die Changelog-Prüfung verlangt also ein Fragment (Art `sicherheit`), und das legt der Tech Lead beim Review auf dem Branch von Renovate an, weil Renovate keine Fragmente schreibt. Das Fragment kommt erst kurz vor dem Merge dazu: Renovate aktualisiert einen Branch mit fremden Commits nicht mehr von selbst, und das Kästchen zum Neuaufsetzen im PR verwirft den Commit mit dem Fragment.
 
 ## Vor der Veröffentlichung ausfüllen
 

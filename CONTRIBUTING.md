@@ -28,12 +28,16 @@ Fachliches stimmt das Team auf seinem Board ab, Technisches steht auf GitHub. Ei
 | 5. `develop` | GitHub, Staging | Nach grüner CI und Review wird per Squash gemergt. |
 | 6. Abnahme | Showcase des Teams | Das Team sieht sich an, was in `develop` liegt, und gibt es frei. Was nicht freigegeben ist, nimmt ein Revert-PR vor dem Release wieder aus `develop` heraus. |
 | 7. Release vorbereiten | GitHub | Der Workflow `release-vorbereiten` öffnet den PR `chore(release): prepare <version>` nach `develop`: zusammengefasster Changelog und neue Versionsnummer. Er wird per Squash gemergt. |
-| 8. Release | GitHub | Der PR `chore(release): <version>` bringt `develop` nach `master`, als Merge-Commit, mit den Release Notes in der Beschreibung. |
+| 8. Release | GitHub | Der Squash-Commit aus Schritt 7 startet den Workflow erneut. Er legt `release/<version>` an und öffnet selbst den PR `chore(release): <version>` nach `master`, mit den Release Notes in der Beschreibung. Gemergt wird mit Merge-Commit. |
 | 9. Deployment | GitHub Actions | Nach jedem Push auf `master` deployt die CI nach grünen Prüfungen und nach Freigabe im Environment `production`. Der Release-Workflow setzt danach Tag und GitHub-Release und prüft, ob die neue Version live ist. |
 
-Von `master` zurück nach `develop` wird **nie** gemergt. Das ist möglich, weil der Release-PR keine eigenen Commits hat: Alles, was auf `master` landet, war vorher schon in `develop`.
+Von `master` zurück nach `develop` wird **nie** gemergt. Das ist möglich, weil alles, was auf `master` landet, vorher schon in `develop` war oder als Cherry-Pick dorthin kommt.
 
-**Hotfix:** Ein Fehler auf der Live-Seite, der sofort behoben werden muss, nimmt einen kürzeren Weg. Branch `hotfix/…` von `master`, PR auf `master` mit eigener Version, Release ohne Showcase. Danach bringt ein eigener PR dieselbe Korrektur per Cherry-pick nach `develop` (Squash), damit sie im nächsten Release nicht fehlt.
+**Hotfix:** Ein Fehler auf der Live-Seite, der sofort behoben werden muss, nimmt einen kürzeren Weg. Branch `hotfix/…` von `master`, PR auf `master`, Release ohne Showcase. Der Workflow `release-vorbereiten` mit Art `hotfix` legt den Release-Commit `chore(release): <version>` (Version N+1, Changelog) auf den Hotfix-Branch. Nach dem Merge bringt ein Cherry-Pick-PR nach `develop` (Squash) den Fix **und** den Release-Commit, damit `develop` immer die zuletzt veröffentlichte Version kennt.
+
+**Release nach einem Hotfix:** Normalerweise hat `release/<version>` keine eigenen Commits. Nur wenn `master` Änderungen enthält, die auf `develop` fehlen, legt der Workflow genau einen Merge-Commit `master` → `release/<version>` an. Das trifft nach jedem Hotfix zu, weil dann auch `master` Version und Changelog geändert hat. Konflikte im Changelog und in den Versionsdateien löst der Workflow zugunsten von `develop`; jeder andere Konflikt bricht den Lauf ab. Der Merge-Commit liegt nur auf `release/<version>`, nach `develop` wird auch dann nicht gemergt.
+
+**Rollback und Revert:** Ein Rollback auf der Live-Seite ist ein Hotfix auf einem Branch `hotfix/revert-<thema>` von `master`. Ein Revert auf `develop`, etwa nach dem Showcase, ist ein normaler PR nach `develop`. Beide entstehen lokal mit `git revert -s --no-edit <sha>`; danach ändert `git commit --amend -s` die erste Zeile in `revert(<bereich>): <titel>`. Einen Weg von `revert/…` nach `master` gibt es nicht.
 
 Versionen sind Kalenderversionen `JJJJ.M.N`, der Monat ohne führende Null, zum Beispiel `2026.12.1`.
 
@@ -51,8 +55,8 @@ Ein Branch heißt `<art>/<issue>-<kurzbeschreibung>`, zum Beispiel `feat/123-ger
 | `chore/` | Wartung ohne sichtbare Wirkung |
 | `ci/` | Workflows und Prüfungen |
 | `hotfix/` | dringende Korrektur, abgezweigt von `master` |
-| `release/` | Release-PR ohne eigene Commits, legt nur der Release-Workflow an |
-| `revert/` | Rücknahme eines gemergten PRs, zum Beispiel nach dem Showcase |
+| `release/` | Release-PR, legt nur der Release-Workflow an; eigene Commits nur nach einem Hotfix (ein Merge-Commit von `master`) |
+| `revert/` | Rücknahme eines gemergten PRs auf `develop`, zum Beispiel nach dem Showcase; ein Rollback auf `master` heißt `hotfix/revert-<thema>` |
 | `inhalte` | Textänderungen aus dem Redaktionssystem, ohne Code |
 
 Auf `master` und `develop` pusht niemand direkt. Beide Branches sind geschützt und nehmen Änderungen nur über einen PR mit grüner CI an.
@@ -89,14 +93,14 @@ Jeder neue Commit trägt die Zeile `Signed-off-by: Vorname Nachname <adresse>`. 
 - Name und Adresse müssen zu Autor und Committer passen. Empfohlen ist deine GitHub-noreply-Adresse (`git config user.email`).
 - Die Zeile setzt immer der Mensch, der den Commit verantwortet, nie ein Werkzeug.
 - Lokal prüft der Hook `dco-signoff`, im PR eine Pflicht-Prüfung. Die Regel gilt für neue Beiträge; bestehende Commits bleiben, wie sie sind.
-- Einen Commit nimmst du lokal mit `git revert -s <sha>` zurück, nicht über die Schaltfläche „Revert“ auf GitHub; sonst fehlt die Zeile.
+- Einen Commit nimmst du lokal mit `git revert -s --no-edit <sha>` zurück und änderst danach mit `git commit --amend -s` die erste Zeile in `revert(<bereich>): <titel>`. Die Schaltfläche „Revert“ auf GitHub setzt keine Zeile `Signed-off-by` und wird nicht benutzt. Der Hook `revert-nachricht` erklärt die Schritte, wenn die Standardzeile `Revert "…"` stehen geblieben ist.
 
 **Ausnahmen:**
 
 | Fall | Was geprüft wird |
 |---|---|
 | Commits der Bots Renovate und `github-actions[bot]` | keine Zeile `Signed-off-by` nötig |
-| Release-PRs (`release/*` oder `develop` nach `master`) und Hotfix-PRs | nur der PR-Titel; ihre Commits wurden schon geprüft, als sie nach `develop` kamen |
+| Release-PRs (`release/*` oder `develop` nach `master`) und Hotfix-PRs, auch ein Rollback von `hotfix/revert-<thema>` | nur der PR-Titel; die Commits eines Release-PRs wurden schon geprüft, als sie nach `develop` kamen, die eines Hotfix-PRs werden im Cherry-Pick-PR nach `develop` geprüft |
 | PRs, die vor der Einführung der Regel geöffnet wurden | nur der PR-Titel |
 
 ## Pull Requests

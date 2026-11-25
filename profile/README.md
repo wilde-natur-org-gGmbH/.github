@@ -9,13 +9,11 @@ NALA misst den Zustand kleiner Flüsse: Messstationen im Wasser erfassen Sauerst
 
 ## Repos
 
-| Repo | Worum es geht | Sichtbarkeit |
-|---|---|---|
-| `nala-ai-web` | Die Anwendung: Website, Backend mit API und die Decoder, die die Funkdaten der Messstationen lesbar machen. | intern |
-| `nala-infrastructure` | Infrastruktur als Code: Server, Cloud-Dienste, Monitoring und die Konfiguration der Messstationen im Funknetz. | intern |
-| `nala-handbook` | Handbuch für Entwicklung und Betrieb, geschrieben für alle, die ohne Übergabe einsteigen. | intern |
-| `nala-docs` | Öffentliche Dokumentation: wie die Messstationen funktionieren, was die Werte bedeuten und wie Vereine eine eigene Station betreiben. | in Vorbereitung |
-| [`.github`](https://github.com/wilde-natur-org-gGmbH/.github) | Gemeinsame Regeln für alle Repos: Mitmachen, Verhaltenskodex, Sicherheit, Vorlagen. | öffentlich |
+| Repo | Worum es geht |
+|---|---|
+| [`.github`](https://github.com/wilde-natur-org-gGmbH/.github) | Gemeinsame Regeln für alle Repos: Mitmachen, Verhaltenskodex, Sicherheit, Vorlagen. |
+
+Code und Betrieb von NALA liegen in internen Repos. Eine öffentliche Dokumentation für Vereine und Interessierte ist in Vorbereitung.
 
 ## Mitmachen
 

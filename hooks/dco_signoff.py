@@ -4,6 +4,17 @@ Used as commit-msg hook (``dco-signoff <file>``). A sign-off is the trailer
 ``Signed-off-by: Name <email>``, added with ``git commit -s``. When git knows
 the author identity, at least one sign-off has to carry the author's e-mail
 address, because the DCO check on GitHub compares both.
+
+Exemptions this hook can see (decision of 25.11.2026):
+
+- commits authored by the bot accounts of Renovate and GitHub Actions;
+- git merges and the markers of ``git commit --fixup/--squash``.
+
+Exemptions that need the pull request context are left to the CI check of
+each repository: release pull requests (``release/*`` or ``develop`` into
+``master``), hotfix pull requests and pull requests opened before the
+cut-off only get their title checked. Reverts are not exempt; they are made
+locally with ``git revert -s``.
 """
 
 from __future__ import annotations
@@ -30,6 +41,17 @@ IDENT_EMAIL = re.compile(r"<(?P<email>[^<>]+)>")
 # interactive rebase before the pull request is merged.
 EXEMPT_PREFIXES = ("Merge ", "fixup! ", "squash! ", "amend! ")
 
+# Bot accounts whose commits carry no sign-off by design. GitHub writes their
+# address as "<id>+<login>@users.noreply.github.com"; the id is optional here.
+EXEMPT_BOT_AUTHOR = re.compile(
+    r"^(\d+\+)?(renovate|github-actions)\[bot\]@users\.noreply\.github\.com$",
+    re.IGNORECASE,
+)
+
+
+def is_exempt_author(email: str | None) -> bool:
+    return email is not None and EXEMPT_BOT_AUTHOR.match(email) is not None
+
 
 def signoff_emails(message: str) -> list[str]:
     return [match.group("email").strip().lower() for match in SIGNOFF.finditer(message)]
@@ -53,9 +75,16 @@ def author_email() -> str | None:
 def check(message: str, expected_email: str | None) -> str | None:
     """Return an error text, or None when the message is acceptable."""
     first_line = message.lstrip("\n").split("\n", 1)[0]
-    if first_line.startswith(EXEMPT_PREFIXES):
+    if first_line.startswith(EXEMPT_PREFIXES) or is_exempt_author(expected_email):
         return None
     emails = signoff_emails(message)
+    if not emails and first_line.startswith('Revert "'):
+        return (
+            "Der Revert-Commit hat keine Zeile „Signed-off-by: Name <E-Mail>“.\n"
+            "Reverts entstehen lokal mit `git revert -s <sha>` (bei einem Merge-Commit\n"
+            "`git revert -s -m 1 <sha>`), nicht über die Schaltfläche „Revert“ auf GitHub.\n"
+            "Den letzten Commit nachträglich signieren: `git commit --amend -s`."
+        )
     if not emails:
         return (
             "Die Commit-Nachricht hat keine Zeile „Signed-off-by: Name <E-Mail>“.\n"

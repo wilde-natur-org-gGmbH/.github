@@ -47,6 +47,52 @@ class CheckTest(unittest.TestCase):
                 self.assertIsNone(dco_signoff.check(first_line + "\n", None))
 
 
+    def test_renovate_and_github_actions_bots_are_exempt(self) -> None:
+        for author in (
+            "29139614+renovate[bot]@users.noreply.github.com",
+            "41898282+github-actions[bot]@users.noreply.github.com",
+            "renovate[bot]@users.noreply.github.com",
+        ):
+            with self.subTest(author=author):
+                self.assertIsNone(dco_signoff.check("chore(deps): update x\n", author))
+
+    def test_other_bots_and_lookalikes_are_not_exempt(self) -> None:
+        for author in (
+            "198982749+Copilot@users.noreply.github.com",
+            "12345+dependabot[bot]@users.noreply.github.com",
+            "renovate[bot]@example.org",
+            "max+renovate[bot]@users.noreply.github.com",
+        ):
+            with self.subTest(author=author):
+                self.assertIsNotNone(dco_signoff.check("chore(deps): update x\n", author))
+
+    def test_revert_without_signoff_explains_git_revert_s(self) -> None:
+        error = dco_signoff.check('Revert "feat(frontend): add csv export"\n\nThis reverts commit abc.\n', None)
+        self.assertIsNotNone(error)
+        self.assertIn("git revert -s", error or "")
+
+    def test_revert_with_signoff_passes(self) -> None:
+        message = (
+            'Revert "feat(frontend): add csv export"\n\nThis reverts commit abc.\n\n'
+            "Signed-off-by: Max Mustermann <max@example.org>\n"
+        )
+        self.assertIsNone(dco_signoff.check(message, "max@example.org"))
+
+    def test_signoff_is_found_among_other_trailers(self) -> None:
+        message = (
+            "fix(api): x\n\nbody\n\nRefs: #12\nReviewed-by: Erika Musterfrau <erika@example.org>\n"
+            "Signed-off-by: Jules Verne <jules@example.org>\nCo-authored-by: Kiro Tanaka <kiro@example.org>\n"
+        )
+        self.assertIsNone(dco_signoff.check(message, "jules@example.org"))
+
+    def test_crlf_message_from_a_windows_editor(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            msg = Path(tmp) / "COMMIT_EDITMSG"
+            msg.write_bytes(b"fix: x\r\n\r\nSigned-off-by: Max Mustermann <max@example.org>\r\n")
+            with mock.patch.object(dco_signoff, "author_email", return_value="max@example.org"):
+                self.assertEqual(dco_signoff.main([str(msg)]), 0)
+
+
 class MainTest(unittest.TestCase):
     def _run(self, text: str, *extra: str, author: str | None = None) -> tuple[int, str]:
         with tempfile.TemporaryDirectory() as tmp:

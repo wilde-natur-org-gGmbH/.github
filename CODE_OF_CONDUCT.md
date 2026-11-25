@@ -8,8 +8,15 @@ Quelle: offizielle deutsche Übersetzung des Contributor Covenant 2.1,
 https://github.com/EthicalSource/contributor_covenant, Datei
 content/version/2/1/code_of_conduct.de.md, Commit e0324b3 (21.07.2025),
 abgerufen am 25.11.2026. Der Abschnitt „Bezug“ am Ende ist die verlangte
-Namensnennung und bleibt unverändert. Die Lizenz des Textes nennen weder Repo
-noch FAQ (geprüft 25.11.2026); allgemein wird CC BY 4.0 angegeben [OFFEN].
+Namensnennung und bleibt unverändert.
+
+Lizenz des Textes, geprüft am 25.11.2026: Die Datei LICENSE.md des Repos
+EthicalSource/contributor_covenant ist die Hippocratic License 3.0 und gilt
+für das Projekt; die Seite der Version 2.1 auf contributor-covenant.org nennt
+für den Text keine Lizenz, nur die Namensnennung. Ob der Text unter CC BY 4.0
+steht, ist nicht bestätigt [OFFEN: Lizenz des Textes bei den Maintainern
+erfragen oder einen Verhaltenskodex mit ausdrücklicher Lizenz wählen].
+
 Geändert ist nur die Kontaktangabe im Abschnitt „Durchsetzung“.
 -->
 

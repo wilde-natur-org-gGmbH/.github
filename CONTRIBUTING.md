@@ -7,7 +7,7 @@ last_reviewed: 2026-11-25
 
 Diese Regeln gelten für alle Repos der wilde-natur.org gGmbH. Hat ein Repo eine eigene `CONTRIBUTING.md`, ergänzt sie diese Datei um das, was nur dort gilt.
 
-Die ausführliche Fassung mit allen Befehlen steht im Handbuch im Leitfaden „Arbeiten mit unseren Repos“: [OFFEN: Link auf `nala-handbook`, Teil 2.0, sobald die Seite steht]. Das Handbuch ist für Mitglieder des Teams sichtbar.
+Die ausführliche Fassung mit allen Befehlen steht im Handbuch im Leitfaden [„Arbeiten mit unseren Repos“][leitfaden]. Das Handbuch ist nur für Mitglieder des Teams sichtbar.
 
 ## Willkommen
 
@@ -17,20 +17,25 @@ Für alle Beteiligten gilt der [Verhaltenskodex][coc].
 
 ## Wie Arbeit entsteht
 
-Fachliches steht auf dem Trello-Board des Teams, Technisches auf GitHub. Eine Änderung nimmt diesen Weg:
+Fachliches stimmt das Team auf seinem Board ab, Technisches steht auf GitHub. Eine Änderung nimmt diesen Weg:
 
 | Schritt | Wo | Was passiert |
 |---|---|---|
-| 1. User Story | Trello, Liste „Vorschläge“ | Das Team beschreibt einen Wunsch aus Sicht der Nutzenden. |
-| 2. Freigabe | Trello, Liste „ToDos“ | Entwickler prüfen die Machbarkeit, das Team gibt die Story frei. |
-| 3. Issue | GitHub | Je technisches Arbeitspaket ein Issue mit Link auf die Story (Formular „Vorschlag“). Das Issue hängt an der Trello-Karte. |
-| 4. Branch | lokal | Ein Branch je Issue, abgezweigt von `develop`. |
-| 5. Pull Request | GitHub | PR nach `develop` mit ausgefüllter Vorlage und `Closes #…`. Die Karte wandert nach „In Review“. |
-| 6. `develop` | GitHub, Staging | Nach grüner CI und Review wird per Squash gemergt. Die Karte wandert nach „On Dev“. |
-| 7. Showcase | Teamtermin am Montag | Das Team sieht sich an, was in „On Dev“ liegt, und gibt es frei. Was nicht freigegeben ist, nimmt ein Revert-PR vor dem Release wieder aus `develop` heraus. |
-| 8. Release | GitHub | Ein Release-PR bringt alles Freigegebene von `develop` nach `master`. Danach folgen Tag, Release Notes und Deployment. Die Karte wandert nach „On Live/Erledigt“. |
+| 1. User Story | Board des Teams | Das Team beschreibt einen Wunsch aus Sicht der Nutzenden und gibt ihn frei, wenn er machbar ist. |
+| 2. Issue | GitHub | Je technisches Arbeitspaket ein Issue mit Link auf die Story (Formular „Vorschlag“). |
+| 3. Branch | lokal | Ein Branch je Issue, abgezweigt von `develop`, dem Standard-Branch. |
+| 4. Pull Request | GitHub | PR nach `develop` mit ausgefüllter Vorlage und `Closes #…`. |
+| 5. `develop` | GitHub, Staging | Nach grüner CI und Review wird per Squash gemergt. |
+| 6. Abnahme | Showcase des Teams | Das Team sieht sich an, was in `develop` liegt, und gibt es frei. Was nicht freigegeben ist, nimmt ein Revert-PR vor dem Release wieder aus `develop` heraus. |
+| 7. Release vorbereiten | GitHub | Der Workflow `release-vorbereiten` öffnet den PR `chore(release): prepare <version>` nach `develop`: zusammengefasster Changelog und neue Versionsnummer. Er wird per Squash gemergt. |
+| 8. Release | GitHub | Der PR `chore(release): <version>` bringt `develop` nach `master`, als Merge-Commit, mit den Release Notes in der Beschreibung. |
+| 9. Deployment | GitHub Actions | Nach jedem Push auf `master` deployt die CI nach grünen Prüfungen und nach Freigabe im Environment `production`. Der Release-Workflow setzt danach Tag und GitHub-Release und prüft, ob die neue Version live ist. |
 
-**Hotfix:** Ein Fehler auf der Live-Seite, der sofort behoben werden muss, nimmt einen kürzeren Weg. Branch `hotfix/…` von `master`, PR auf `master`, Release ohne Showcase, danach `master` zurück in `develop`.
+Von `master` zurück nach `develop` wird **nie** gemergt. Das ist möglich, weil der Release-PR keine eigenen Commits hat: Alles, was auf `master` landet, war vorher schon in `develop`.
+
+**Hotfix:** Ein Fehler auf der Live-Seite, der sofort behoben werden muss, nimmt einen kürzeren Weg. Branch `hotfix/…` von `master`, PR auf `master` mit eigener Version, Release ohne Showcase. Danach bringt ein eigener PR dieselbe Korrektur per Cherry-pick nach `develop` (Squash), damit sie im nächsten Release nicht fehlt.
+
+Versionen sind Kalenderversionen `JJJJ.M.N`, der Monat ohne führende Null, zum Beispiel `2026.12.1`.
 
 Weicht ein Repo von diesem Weg ab, etwa weil es keine Releases hat, steht das in seiner eigenen `CONTRIBUTING.md`.
 
@@ -46,7 +51,8 @@ Ein Branch heißt `<art>/<issue>-<kurzbeschreibung>`, zum Beispiel `feat/123-ger
 | `chore/` | Wartung ohne sichtbare Wirkung |
 | `ci/` | Workflows und Prüfungen |
 | `hotfix/` | dringende Korrektur, abgezweigt von `master` |
-| `release/` | Release-PR, legt nur der Release-Workflow an |
+| `release/` | Release-PR ohne eigene Commits, legt nur der Release-Workflow an |
+| `revert/` | Rücknahme eines gemergten PRs, zum Beispiel nach dem Showcase |
 | `inhalte` | Textänderungen aus dem Redaktionssystem, ohne Code |
 
 Auf `master` und `develop` pusht niemand direkt. Beide Branches sind geschützt und nehmen Änderungen nur über einen PR mit grüner CI an.
@@ -60,7 +66,7 @@ Jeder Commit in jedem Repo folgt [Conventional Commits](https://www.conventional
 | Teil | Erlaubt |
 |---|---|
 | Typ | `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert` |
-| Bereich in `nala-ai-web` | `frontend`, `backend`, `ttn`, `api`, `docs`, `deps`, `ci`, `release` |
+| Bereich in `nala-ai-web` | `frontend`, `backend`, `ttn`, `api`, `docs`, `deps`, `ci`, `release` (nur Release-Workflow), `playbook` (bis Ansible nach `nala-infrastructure` umgezogen ist); Lizenzprüfung und SBOM laufen unter `ci` |
 | Bereich in `nala-infrastructure` | `tofu`, `ansible`, `ttn`, `grafana`, `dns`, `ci`, `deps` |
 | Inkompatible Änderung | `!` nach dem Typ, zum Beispiel `feat(api)!: …`, oder Fußzeile `BREAKING CHANGE: …` |
 | Verweis auf ein Issue | Fußzeile `Refs: #123` oder `Closes: #123` |
@@ -73,7 +79,7 @@ Jeder Commit in jedem Repo folgt [Conventional Commits](https://www.conventional
 
 **Geprüft wird an zwei Stellen.** Lokal lehnt ein `pre-commit`-Hook eine falsche Nachricht beim Commit ab; der Dev-Container richtet ihn ein. Im PR prüft die CI jeden Commit und den PR-Titel. Der PR-Titel zählt am meisten, weil er beim Squash-Merge zur Commit-Nachricht in `develop` wird. Hooks mit `--no-verify` zu umgehen ist nicht erlaubt.
 
-Eine abgelehnte Nachricht korrigierst du mit `git commit --amend`, ältere Commits mit `git rebase -i` und `reword`.
+Eine abgelehnte Nachricht korrigierst du mit `git commit --amend -s`, ältere Commits mit `git rebase -i` und `reword`.
 
 ### Signed-off-by (DCO)
 
@@ -83,15 +89,24 @@ Jeder neue Commit trägt die Zeile `Signed-off-by: Vorname Nachname <adresse>`. 
 - Name und Adresse müssen zu Autor und Committer passen. Empfohlen ist deine GitHub-noreply-Adresse (`git config user.email`).
 - Die Zeile setzt immer der Mensch, der den Commit verantwortet, nie ein Werkzeug.
 - Lokal prüft der Hook `dco-signoff`, im PR eine Pflicht-Prüfung. Die Regel gilt für neue Beiträge; bestehende Commits bleiben, wie sie sind.
+- Einen Commit nimmst du lokal mit `git revert -s <sha>` zurück, nicht über die Schaltfläche „Revert“ auf GitHub; sonst fehlt die Zeile.
+
+**Ausnahmen:**
+
+| Fall | Was geprüft wird |
+|---|---|
+| Commits der Bots Renovate und `github-actions[bot]` | keine Zeile `Signed-off-by` nötig |
+| Release-PRs (`release/*` oder `develop` nach `master`) und Hotfix-PRs | nur der PR-Titel; ihre Commits wurden schon geprüft, als sie nach `develop` kamen |
+| PRs, die vor der Einführung der Regel geöffnet wurden | nur der PR-Titel |
 
 ## Pull Requests
 
 | Regel | Inhalt |
 |---|---|
-| Ein Issue, ein PR | Die Beschreibung nennt das Issue mit `Closes #…`. Der Link zur Trello-Story steht im Issue. |
+| Ein Issue, ein PR | Die Beschreibung nennt das Issue mit `Closes #…`. Der Link zur User Story steht im Issue. |
 | Titel | Conventional Commits auf Englisch, wie oben. Er wird beim Squash zur Commit-Nachricht. |
 | Beschreibung | Deutsch, nach der Vorlage: Worum es geht (ein Satz, verständlich ohne Technikwissen), was sich für Nutzer ändert, wie getestet wurde, Auswirkungen. Bei Änderungen an der Oberfläche ein Screenshot. |
-| Auswirkungen | Jedes Kästchen der Vorlage wird bewusst gesetzt oder leer gelassen. Für jedes gesetzte Kästchen steht eine Zeile Beschreibung darunter. Daraus entsteht der Abschnitt „Was sich nicht ändert“ der Release Notes. |
+| Auswirkungen | Angekreuzt heißt betroffen, mit einer Zeile Beschreibung darunter. Nicht angekreuzt heißt geprüft und nicht betroffen; das bestätigt der Haken „Auswirkungen geprüft“ in der Selbstreview, ohne ihn ist die Vorlage nicht fertig. Aus den nicht angekreuzten Punkten entsteht der Abschnitt „Was sich nicht ändert“ der Release Notes. |
 | Changelog | Jeder PR bringt ein Fragment mit (`changie new`), geschrieben auf Ebene der User Story: „Geräte lassen sich umbenennen“, nicht „PUT /devices ergänzt“. Ausnahme ist das Label `no-changelog` für CI, Umbauten ohne Wirkung und Abhängigkeits-Updates ohne Sicherheitsbezug. |
 | Doku | In der Vorlage ist „Doku angepasst“ oder „Doku nicht nötig“ angekreuzt. |
 | Größe | Richtwert unter 400 geänderten Zeilen ohne generierte Dateien. Größere PRs begründen das in der Beschreibung. |
@@ -157,3 +172,4 @@ Wo welche Frage hingehört, steht in [SUPPORT.md][support].
 [muster]: https://github.com/wilde-natur-org-gGmbH/.github/blob/main/ki-muster.txt
 [security]: https://github.com/wilde-natur-org-gGmbH/.github/blob/main/SECURITY.md
 [support]: https://github.com/wilde-natur-org-gGmbH/.github/blob/main/SUPPORT.md
+[leitfaden]: https://github.com/wilde-natur-org-gGmbH/nala-handbook/blob/main/02-arbeitsweise/00-arbeiten-mit-unseren-repos.md

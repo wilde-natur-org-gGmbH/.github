@@ -22,6 +22,7 @@ Keine Hinweise auf KI-Werkzeuge und keine KI-Mitautoren (CONTRIBUTING.md).
 Closes #
 
 ## Auswirkungen
+
 - [ ] Datenbank (Schema, Migration, Daten)
 - [ ] Konfiguration oder Secrets
 - [ ] TTN-Formatter
@@ -29,7 +30,7 @@ Closes #
 - [ ] Infrastruktur
 - [ ] API-Änderung
 - [ ] Inkompatible Änderung
-<!-- Angekreuzt heißt betroffen. Für jeden angekreuzten Punkt eine Zeile "<Punkt>: <Beschreibung>" darunter. -->
+<!-- Angekreuzt heißt betroffen: für jeden angekreuzten Punkt eine Zeile "Punkt: Beschreibung" darunter. Nicht angekreuzt heißt geprüft und nicht betroffen; das bestätigst du unten in der Selbstreview. -->
 
 ## Changelog-Fragment
 
@@ -45,7 +46,7 @@ Closes #
 
 - [ ] Den gesamten Diff selbst gelesen, auch generierte Dateien
 - [ ] Tests und Lint lokal grün
-- [ ] Auswirkungen oben geprüft und, wo angekreuzt, beschrieben
+- [ ] Auswirkungen geprüft: jeder Punkt oben bewusst angekreuzt und beschrieben oder bewusst leer gelassen
 - [ ] Keine Zugangsdaten, keine personenbezogenen Daten, keine Debug-Reste im Diff
 - [ ] Alle Commits tragen `Signed-off-by`
 - [ ] Unabhängiger Review gelaufen, Befunde eingearbeitet oder begründet verworfen

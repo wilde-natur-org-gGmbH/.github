@@ -1,0 +1,132 @@
+# Example .pre-commit-config.yaml for repositories of wilde-natur-org-gGmbH.
+#
+# Copy this file to the repository root as .pre-commit-config.yaml and keep the
+# blocks that fit the repository (see the comments per block). The dev
+# container installs the hooks on start; by hand:
+#
+#   pre-commit install            # installs pre-commit and commit-msg hooks
+#                                 # (default_install_hook_types below)
+#   pre-commit run --all-files    # run everything once
+#
+# Versions are pinned to full commit SHAs ("frozen"); `pre-commit autoupdate
+# --freeze` refreshes them, Renovate does the same when its pre-commit manager
+# is enabled (renovate-config.json in the .github repository).
+#
+# Checked against the upstream repositories on 2026-11-25:
+#   pre-commit/pre-commit-hooks       v6.0.0   ids check-*, end-of-file-fixer, ...
+#   gitleaks/gitleaks                 v8.30.1  id gitleaks (language golang)
+#   compilerla/conventional-pre-commit v4.5.0  id conventional-pre-commit
+#   astral-sh/ruff-pre-commit         v0.17.6  ids ruff-check, ruff-format
+#   DavidAnson/markdownlint-cli2      v0.24.2  id markdownlint-cli2
+#   antonbabenko/pre-commit-terraform v1.109.5 ids terraform_fmt, terraform_tflint, ...
+#   ansible/ansible-lint              v26.11.1 id ansible-lint
+
+default_install_hook_types: [pre-commit, commit-msg]
+minimum_pre_commit_version: "3.2.0"
+
+repos:
+  # --- all repositories ------------------------------------------------------
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-json
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      # Images for documentation stay below 500 KB (handbook guide
+      # "Arbeiten mit unseren Repos"); larger binaries do not belong in Git.
+      - id: check-added-large-files
+        args: [--maxkb=500]
+
+  # Secrets: blocks a commit that contains a key or token.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # frozen: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  # Commit message format (Conventional Commits, English, see CONTRIBUTING.md).
+  # Allowed types are listed explicitly. --scopes limits the scope to the list
+  # of the repository; the values below are those of nala-ai-web. For
+  # nala-infrastructure use --scopes=tofu,ansible,ttn,grafana,dns,ci,deps.
+  # --strict is not set on purpose: it would also reject "fixup!" commits,
+  # which are folded away before the merge.
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: 33b50eb042bee26eac0ee96ad84aa9c1b4dccdd8  # frozen: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args:
+          - --scopes=frontend,backend,ttn,api,docs,deps,ci,release
+          - feat
+          - fix
+          - docs
+          - style
+          - refactor
+          - perf
+          - test
+          - build
+          - ci
+          - chore
+          - revert
+
+  # Shared hooks of the organisation: no AI attribution, DCO sign-off.
+  # rev must be a tag or a full commit SHA of the .github repository.
+  - repo: https://github.com/wilde-natur-org-gGmbH/.github
+    rev: "TODO-commit-sha-or-tag"  # TODO: full commit SHA or tag of the .github repository
+    hooks:
+      - id: ki-hinweise
+      - id: dco-signoff
+
+  # --- nala-ai-web: backend (Python) ----------------------------------------
+
+  # Target state from the code guidelines: ruff replaces flake8. Ruff reads
+  # its settings from backend/pyproject.toml.
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10  # frozen: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+        files: ^backend/
+      - id: ruff-format
+        files: ^backend/
+
+  # --- nala-ai-web: frontend (Nuxt, ESLint) ---------------------------------
+
+  # ESLint needs the project's own plugins (@nuxt/eslint), so it runs from
+  # frontend/node_modules instead of an isolated pre-commit environment.
+  # Requires `npm ci` in frontend/ (the dev container does that).
+  - repo: local
+    hooks:
+      - id: eslint-frontend
+        name: eslint (frontend)
+        entry: npm --prefix frontend run lint:fix
+        language: system
+        files: ^frontend/.*\.(js|mjs|cjs|ts|mts|vue)$
+        pass_filenames: false
+
+  # --- nala-handbook, nala-docs and all READMEs ------------------------------
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: d4df4cec471ce155946474590d7b95920f623ccb  # frozen: v0.24.2
+    hooks:
+      - id: markdownlint-cli2
+
+  # --- nala-infrastructure ---------------------------------------------------
+
+  # OpenTofu instead of Terraform: --tf-path=tofu selects the binary.
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
+    rev: b9e409b0fee34ee0eee7e6f6a407061f15032926  # frozen: v1.109.5
+    hooks:
+      - id: terraform_fmt
+        args: [--hook-config=--tf-path=tofu]
+      - id: terraform_tflint
+
+  - repo: https://github.com/ansible/ansible-lint
+    rev: b5609548ec49df35aabb89b6cb71de8f398cd195  # frozen: v26.11.1
+    hooks:
+      - id: ansible-lint
+        files: ^ansible/

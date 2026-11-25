@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Sicherheitslücke melden
+    url: https://github.com/wilde-natur-org-gGmbH/.github/blob/main/SECURITY.md
+    about: Bitte vertraulich melden, nie als öffentliches Issue.
+  - name: Fragen und Hilfe
+    url: https://github.com/wilde-natur-org-gGmbH/.github/blob/main/SUPPORT.md
+    about: Wohin welche Frage gehört.
+  - name: NALA auf nala-ai.org
+    url: https://nala-ai.org
+    about: Die Website mit den aktuellen Messwerten.

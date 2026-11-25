@@ -1,0 +1,84 @@
+name: Fehler
+description: Etwas funktioniert nicht wie erwartet, auf der Website, in der API, in Grafana oder in einem Repo.
+title: "[Fehler] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für die Meldung. Bitte **keine Zugangsdaten, Schlüssel oder personenbezogenen Daten** eintragen; Issues können öffentlich sein.
+        Eine **Sicherheitslücke** gehört nicht hierher, sondern vertraulich gemeldet nach [SECURITY.md](https://github.com/wilde-natur-org-gGmbH/.github/blob/main/SECURITY.md).
+  - type: textarea
+    id: was-passiert
+    attributes:
+      label: Was ist passiert?
+      description: Beschreibe den Fehler so, dass ihn jemand ohne Vorwissen versteht.
+      placeholder: Die Karte zeigt für Station X keinen Messwert, obwohl …
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: Was hast du erwartet?
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Wie lässt sich der Fehler nachstellen?
+      description: Schritt für Schritt, mit Adresse (URL) oder Befehl.
+      placeholder: |
+        1. nala-ai.org öffnen
+        2. auf Station X klicken
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: Wo tritt der Fehler auf?
+      options:
+        - Website
+        - API
+        - Grafana
+        - Messstation oder Funkübertragung
+        - Dokumentation
+        - Entwicklung (CI, Hooks, lokale Umgebung)
+        - weiß nicht
+    validations:
+      required: true
+  - type: dropdown
+    id: umgebung
+    attributes:
+      label: Umgebung
+      options:
+        - Production (nala-ai.org)
+        - Staging
+        - Vorschau eines Pull Requests
+        - lokal
+        - weiß nicht
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Steht im Footer der Website; die API nennt sie unter /api/v1/health. Leer lassen, wenn unbekannt.
+      placeholder: "2026.12.1"
+  - type: input
+    id: wann
+    attributes:
+      label: Wann ist es aufgetreten?
+      description: Datum und ungefähre Uhrzeit, damit sich Logs zuordnen lassen.
+      placeholder: "Mittwoch, 25.11.2026, gegen 14:30"
+  - type: input
+    id: geraet
+    attributes:
+      label: Browser und Gerät
+      placeholder: "Firefox 140 auf Android"
+  - type: textarea
+    id: anhang
+    attributes:
+      label: Screenshots, Fehlermeldungen, Logs
+      description: Vorher prüfen, dass nichts Vertrauliches darin steht.
+      render: text

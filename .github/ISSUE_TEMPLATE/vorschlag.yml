@@ -1,0 +1,67 @@
+name: Vorschlag (technisches Arbeitspaket)
+description: Ein technisches Arbeitspaket zu einer freigegebenen User Story auf dem Trello-Board.
+title: "[Vorschlag] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ein Issue ist ein **technisches Arbeitspaket** zu einer User Story. Die Story selbst steht auf dem Trello-Board des Teams.
+        Gibt es noch keine Story, gehört die Idee zuerst dorthin (Liste „Vorschläge“). Wer keinen Zugang zum Board hat, findet den Weg in [SUPPORT.md](https://github.com/wilde-natur-org-gGmbH/.github/blob/main/SUPPORT.md).
+  - type: input
+    id: story
+    attributes:
+      label: Link zur Trello-Story
+      description: Pflichtfeld. Nach dem Anlegen das Issue als Anhang an die Karte hängen.
+      placeholder: "https://trello.com/c/…"
+    validations:
+      required: true
+  - type: textarea
+    id: worum
+    attributes:
+      label: Worum geht es?
+      description: Was soll technisch entstehen oder sich ändern, und wozu?
+    validations:
+      required: true
+  - type: textarea
+    id: vorgehen
+    attributes:
+      label: Vorschlag zum Vorgehen
+      description: Betroffene Teile, Ansatz, Alternativen. Weicht der Ansatz von einer Architekturentscheidung ab, braucht es eine neue ADR.
+  - type: textarea
+    id: fertig
+    attributes:
+      label: Fertig, wenn …
+      description: Prüfbare Kriterien, keine Aufgaben. Gut ist „Ein leerer Name wird mit Fehlermeldung abgelehnt“, schlecht „Test schreiben“.
+      placeholder: |
+        - [ ] Der neue Name erscheint sofort in der Geräteliste.
+        - [ ] Ein leerer Name wird mit Fehlermeldung abgelehnt.
+    validations:
+      required: true
+  - type: checkboxes
+    id: bereiche
+    attributes:
+      label: Betroffene Teile
+      options:
+        - label: Frontend
+        - label: Backend und API
+        - label: TTN-Formatter
+        - label: Datenbank
+        - label: Infrastruktur
+        - label: Dokumentation
+  - type: dropdown
+    id: aufwand
+    attributes:
+      label: Geschätzter Aufwand
+      description: XL heißt zu groß; vorher in mehrere Issues teilen.
+      options:
+        - "S (bis ½ Tag)"
+        - "M (1 bis 2 Tage)"
+        - "L (3 bis 5 Tage)"
+        - "XL (zu groß)"
+        - noch offen
+  - type: textarea
+    id: blockiert
+    attributes:
+      label: Blockiert durch
+      description: Issues oder PRs, die vorher fertig sein müssen (#123).

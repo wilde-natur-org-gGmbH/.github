@@ -1,0 +1,68 @@
+name: Offboarding
+description: Eine Person verlässt das Team. Wissen übergeben und alle Zugänge entziehen.
+title: "[Offboarding] @"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dieses Issue gehört ins Repo `nala-handbook`. Nach dem Abarbeiten hängt kein Wissen und kein Zugang mehr an der Person.
+        Maßgeblich sind die Handbuch-Seite „Zugänge“ (1.3) und das Runbook „Person verlässt das Team“. Dort steht für jedes System, wer den Zugang entzieht und wie.
+        Bitte **keine Zugangsdaten** in dieses Issue schreiben.
+  - type: input
+    id: person
+    attributes:
+      label: GitHub-Konto der Person
+      placeholder: "@name"
+    validations:
+      required: true
+  - type: input
+    id: letzter-tag
+    attributes:
+      label: Letzter Tag
+      placeholder: "Freitag, 18.12.2026"
+    validations:
+      required: true
+  - type: input
+    id: verantwortlich
+    attributes:
+      label: Wer arbeitet die Liste ab?
+      description: GitHub-Konto, in der Regel Tech Lead oder Maintainer.
+      placeholder: "@name"
+    validations:
+      required: true
+  - type: checkboxes
+    id: wissen
+    attributes:
+      label: Wissen übergeben
+      options:
+        - label: Offene Issues und PRs der Person neu zugewiesen, abgeschlossen oder begründet geschlossen; Branches gesichert oder gelöscht
+        - label: Wissen, das nur bei der Person lag, steht im Handbuch oder im Repo (Übergabegespräch geführt)
+        - label: Person aus `CODEOWNERS` und aus Ansprechpersonen im Handbuch und auf Trello entfernt
+        - label: Automatisierungen, die unter dem Konto der Person laufen (Trello-Regeln, Webhooks, Tokens), auf ein Konto der Organisation umgezogen
+  - type: checkboxes
+    id: zugaenge
+    attributes:
+      label: Zugänge entziehen
+      description: Für jedes System prüfen, auch wenn der Zugang laut Onboarding-Issue nie vergeben wurde.
+      options:
+        - label: GitHub, aus allen Teams und der Organisation entfernt; keine Einzelrechte auf Repos übrig
+        - label: GitHub, Deploy-Keys, Tokens und OAuth-Apps der Person in der Organisation geprüft und entfernt
+        - label: Trello-Board
+        - label: Teamtermine und Kommunikationskanal
+        - label: Monitoring (Grafana), Konto gelöscht oder deaktiviert
+        - label: Server, SSH-Schlüssel per PR in `nala-infrastructure` entfernt und ausgerollt
+        - label: LoRaWAN-Netzserver (TTN), Mitgliedschaft und persönliche API-Schlüssel
+        - label: Cloud-Konten (Hosting, Backend, Datenbank), Rollen entfernt
+        - label: Domain und DNS, falls Zugang bestand
+        - label: Passwortmanager der Organisation
+  - type: checkboxes
+    id: geheimnisse
+    attributes:
+      label: Schlüssel und Geheimnisse
+      options:
+        - label: Alle Secrets, die die Person kannte, nach Runbook „Secret rotieren“ erneuert (Liste der Namen, nie Werte, steht im Handbuch)
+  - type: textarea
+    id: notizen
+    attributes:
+      label: Notizen
+      description: Was offen bleibt und wer es übernimmt.

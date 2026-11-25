@@ -74,13 +74,16 @@ repos:
           - chore
           - revert
 
-  # Shared hooks of the organisation: no AI attribution, DCO sign-off.
+  # Shared hooks of the organisation: no AI attribution, DCO sign-off, and
+  # instructions when the default "Revert ..." header of git revert is left
+  # in a message (git commit --amend -s rewrites it).
   # rev must be a tag or a full commit SHA of the .github repository.
   - repo: https://github.com/wilde-natur-org-gGmbH/.github
     rev: "TODO-commit-sha-or-tag"  # TODO: full commit SHA or tag of the .github repository
     hooks:
       - id: ki-hinweise
       - id: dco-signoff
+      - id: revert-nachricht
 
   # --- nala-ai-web: backend (Python) ----------------------------------------
 

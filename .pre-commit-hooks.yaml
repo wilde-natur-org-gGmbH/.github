@@ -17,3 +17,12 @@
   stages: [commit-msg]
   always_run: true
   minimum_pre_commit_version: "3.2.0"
+
+- id: revert-nachricht
+  name: revert message in conventional commits form
+  description: "Explains how to rewrite the default 'Revert \"...\"' header of git revert into 'revert(<scope>): <title>'."
+  entry: revert-nachricht
+  language: python
+  stages: [commit-msg]
+  always_run: true
+  minimum_pre_commit_version: "3.2.0"

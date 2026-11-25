@@ -51,3 +51,8 @@ repos:
         entry: python hooks/dco_signoff.py
         language: python
         stages: [commit-msg]
+      - id: revert-nachricht
+        name: revert message in conventional commits form
+        entry: python hooks/revert_nachricht.py
+        language: python
+        stages: [commit-msg]

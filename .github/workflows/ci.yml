@@ -38,6 +38,9 @@ jobs:
           /tmp/hooks/bin/ki-hinweise --commit-msg /tmp/good.txt
           ! /tmp/hooks/bin/ki-hinweise --commit-msg /tmp/bad.txt
           /tmp/hooks/bin/dco-signoff --no-author-check /tmp/good.txt
+          printf 'Revert "fix(frontend): x"\n\nThis reverts commit abc1234.\n' > /tmp/revert.txt
+          /tmp/hooks/bin/revert-nachricht /tmp/good.txt
+          ! /tmp/hooks/bin/revert-nachricht /tmp/revert.txt
 
   pre-commit:
     runs-on: ubuntu-24.04

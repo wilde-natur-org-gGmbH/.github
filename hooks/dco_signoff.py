@@ -14,7 +14,8 @@ Exemptions that need the pull request context are left to the CI check of
 each repository: release pull requests (``release/*`` or ``develop`` into
 ``master``), hotfix pull requests and pull requests opened before the
 cut-off only get their title checked. Reverts are not exempt; they are made
-locally with ``git revert -s``.
+locally with ``git revert -s --no-edit <sha>`` and the header is then
+rewritten with ``git commit --amend -s`` (see revert_nachricht.py).
 """
 
 from __future__ import annotations
@@ -81,9 +82,9 @@ def check(message: str, expected_email: str | None) -> str | None:
     if not emails and first_line.startswith('Revert "'):
         return (
             "Der Revert-Commit hat keine Zeile „Signed-off-by: Name <E-Mail>“.\n"
-            "Reverts entstehen lokal mit `git revert -s <sha>` (bei einem Merge-Commit\n"
-            "`git revert -s -m 1 <sha>`), nicht über die Schaltfläche „Revert“ auf GitHub.\n"
-            "Den letzten Commit nachträglich signieren: `git commit --amend -s`."
+            "Reverts entstehen lokal mit `git revert -s --no-edit <sha>`, nicht über die\n"
+            "Schaltfläche „Revert“ auf GitHub. Danach mit `git commit --amend -s` signieren\n"
+            "und die erste Zeile in `revert(<bereich>): <titel>` ändern."
         )
     if not emails:
         return (

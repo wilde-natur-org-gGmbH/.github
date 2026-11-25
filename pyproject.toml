@@ -9,13 +9,14 @@ build-backend = "hatchling.build"
 [project]
 name = "nala-hooks"
 version = "0.1.0"
-description = "Shared commit-msg hooks of wilde-natur-org-gGmbH: no AI attribution, DCO sign-off."
+description = "Shared commit-msg hooks of wilde-natur-org-gGmbH: no AI attribution, DCO sign-off, revert message."
 requires-python = ">=3.9"
 dependencies = []
 
 [project.scripts]
 ki-hinweise = "nala_hooks.ki_hinweise:main"
 dco-signoff = "nala_hooks.dco_signoff:main"
+revert-nachricht = "nala_hooks.revert_nachricht:main"
 
 [tool.hatch.build.targets.wheel]
 only-include = ["hooks"]

@@ -25,6 +25,7 @@ Closes #
 - [ ] Datenbank (Schema, Migration, Daten)
 - [ ] Konfiguration oder Secrets
 - [ ] TTN-Formatter
+- [ ] Messwerte oder ihre Berechnung
 - [ ] Infrastruktur
 - [ ] API-Änderung
 - [ ] Inkompatible Änderung

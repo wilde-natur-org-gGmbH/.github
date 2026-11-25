@@ -1,0 +1,22 @@
+// markdownlint configuration for the .github repository.
+// Rule parameters checked against the rule docs of markdownlint 0.42.2 on 2026-11-25.
+{
+  "default": true,
+
+  // Prose is written one paragraph per line.
+  "MD013": false,
+
+  // Repeated headings such as "Ausnahmen" are fine; only siblings must differ.
+  "MD024": { "siblings_only": true },
+
+  // The YAML head has no title; the first heading follows it.
+  "MD025": { "front_matter_title": "" },
+
+  // The pull request template starts with a hint comment and level-2 sections,
+  // the code of conduct with a short introduction above the upstream text.
+  "MD041": false,
+
+  // Delimiter rows are written as |---|---| while cells have one space of
+  // padding. MD060 has no style for that combination; GitHub renders both.
+  "MD060": false
+}

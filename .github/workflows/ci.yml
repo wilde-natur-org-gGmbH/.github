@@ -1,0 +1,70 @@
+# CI of the .github repository: tests of the shared hooks on the oldest and a
+# current Python, the installed package as other repositories use it, the
+# pre-commit checks, and the publication gate for open placeholders.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.9 is the lowest version in pyproject.toml (requires-python).
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: python -m unittest -v
+      - name: Install the package like pre-commit does
+        run: |
+          python -m venv /tmp/hooks
+          /tmp/hooks/bin/python -m pip install .
+          printf 'fix: x\n\nSigned-off-by: Jules Verne <jules@example.org>\n' > /tmp/good.txt
+          printf 'fix: x\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\n' > /tmp/bad.txt
+          /tmp/hooks/bin/ki-hinweise --commit-msg /tmp/good.txt
+          ! /tmp/hooks/bin/ki-hinweise --commit-msg /tmp/bad.txt
+          /tmp/hooks/bin/dco-signoff --no-author-check /tmp/good.txt
+
+  pre-commit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install pre-commit==4.7.0
+      - name: Hook manifest
+        run: pre-commit validate-manifest .pre-commit-hooks.yaml
+      - name: All file hooks (gitleaks, markdownlint, YAML, JSON, whitespace)
+        run: pre-commit run --all-files --show-diff-on-failure
+
+  placeholders:
+    # Publication gate: the public repository must not contain open
+    # placeholders. The list of what is still open is in README.md.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: No [OFFEN] and no TODO
+        run: |
+          if git grep -n -e '\[OFFEN' -e 'TODO' -- ':!.github/workflows/ci.yml'; then
+            echo "Open placeholders found; see README.md, section 'Vor der Veröffentlichung ausfüllen'." >&2
+            exit 1
+          fi

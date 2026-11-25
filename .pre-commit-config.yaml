@@ -1,0 +1,53 @@
+# pre-commit configuration of the .github repository itself.
+# Install once: pre-commit install   (pre-commit and commit-msg hooks)
+# Revisions are the same frozen SHAs as in pre-commit/beispiel-config.yaml.
+
+default_install_hook_types: [pre-commit, commit-msg]
+minimum_pre_commit_version: "3.2.0"
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-json
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        exclude: \.md$
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-added-large-files
+        args: [--maxkb=500]
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # frozen: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: 33b50eb042bee26eac0ee96ad84aa9c1b4dccdd8  # frozen: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args: [feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert]
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: d4df4cec471ce155946474590d7b95920f623ccb  # frozen: v0.24.2
+    hooks:
+      - id: markdownlint-cli2
+
+  # The hooks of this repository, run from the working tree so that a change
+  # to a hook or to ki-muster.txt is checked by the new version.
+  - repo: local
+    hooks:
+      - id: ki-hinweise
+        name: no AI attribution in commit message
+        entry: python hooks/ki_hinweise.py --commit-msg
+        language: python
+        stages: [commit-msg]
+      - id: dco-signoff
+        name: DCO sign-off in commit message
+        entry: python hooks/dco_signoff.py
+        language: python
+        stages: [commit-msg]

@@ -50,8 +50,7 @@ repos:
 
   # Commit message format (Conventional Commits, English, see CONTRIBUTING.md).
   # Allowed types are listed explicitly. --scopes limits the scope to the list
-  # of the repository; the values below are those of nala-ai-web ("playbook"
-  # only until Ansible has moved to nala-infrastructure). For
+  # of the repository; the values below are those of nala-ai-web. For
   # nala-infrastructure use --scopes=tofu,ansible,ttn,grafana,dns,ci,deps.
   # --strict is not set on purpose: it would also reject "fixup!" commits,
   # which are folded away before the merge.
@@ -61,7 +60,7 @@ repos:
       - id: conventional-pre-commit
         stages: [commit-msg]
         args:
-          - --scopes=frontend,backend,ttn,api,docs,deps,ci,release,playbook
+          - --scopes=frontend,backend,ttn,api,docs,deps,ci,release
           - feat
           - fix
           - docs

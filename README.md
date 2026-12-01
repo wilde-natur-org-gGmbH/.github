@@ -1,15 +1,25 @@
 ---
 owner: Tech Lead
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-01
 ---
 
 # .github
 
+<!-- Workflow-Badges eines privaten Repos zeigt GitHub nur Personen mit Zugriff auf dieses Repo; nach der Veröffentlichung sieht ihn jeder. -->
+[![ci](https://github.com/wilde-natur-org-gGmbH/.github/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wilde-natur-org-gGmbH/.github/actions/workflows/ci.yml)
+
 Gemeinsame Regeln, Vorlagen und Werkzeuge für alle Repos der wilde-natur.org gGmbH an einer Stelle statt als Kopie je Repo.
 
-Dieses Repo ist **öffentlich**, weil GitHub Standarddateien der Organisation nur aus einem öffentlichen `.github`-Repo übernimmt. Hier steht deshalb nur Allgemeines: keine Namen von Servern, Konten oder Schlüsseln, keine internen Abläufe über das hinaus, was jemand für einen Beitrag wissen muss. Internes gehört ins Handbuch (`nala-handbook`).
+Dieses Repo wird **öffentlich**, weil GitHub Standarddateien der Organisation nur aus einem öffentlichen `.github`-Repo übernimmt. Hier steht deshalb nur Allgemeines: keine Namen von Servern, Konten oder Schlüsseln, keine internen Abläufe über das hinaus, was jemand für einen Beitrag wissen muss. Internes gehört ins Handbuch (`nala-handbook`).
 
 **Keine Issues mit personenbezogenen Daten in diesem Repo.** Aufnahme und Abschied von Teammitgliedern, Zugänge und Kontaktdaten gehören in das private Repo `nala-handbook`; die Formulare „Onboarding“ und „Offboarding“ liegen deshalb dort und nicht hier.
+
+## Stand
+
+Geprüft am Dienstag, 01.12.2026, über die GitHub-API:
+
+- Das Repo ist noch **privat**. Solange das so ist, übernimmt GitHub die Standarddateien nicht in andere Repos, und das Profil erscheint nicht auf der Startseite der Organisation. Verlinkte Dateien sehen nur Mitglieder der Organisation mit Zugriff auf dieses Repo.
+- Der Badge oben ist rot, solange Platzhalter offen sind: Die Prüfung `placeholders` schlägt mit Absicht fehl, bis die Liste unter „Vor der Veröffentlichung ausfüllen“ abgearbeitet ist. Pflicht für den Merge sind nur `pre-commit`, `tests (Python 3.9)` und `tests (Python 3.13)`; die waren auf `main` grün.
 
 ## Inhalt
 
@@ -155,6 +165,26 @@ Dazu kommen Schritte ohne Platzhalter im Text:
 - [ ] Tech Lead — CI dieses Repos grün, auch `placeholders`.
 - [ ] Tech Lead — diesen Abschnitt entfernen.
 
+## Mitmachen
+
+Änderungen kommen per Pull Request nach `main` und werden mit Squash gemergt; die Regeln stehen in [`CONTRIBUTING.md`](CONTRIBUTING.md). Vor dem Push lokal prüfen:
+
+```sh
+pre-commit install                  # einmal: Hooks für Commit und Commit-Nachricht
+pre-commit run --all-files          # gitleaks, markdownlint, YAML, JSON, Leerzeichen
+py -m unittest                      # Tests der Hooks; unter Linux und macOS python -m unittest
+```
+
+Eine Änderung an `ki-muster.txt` oder an einem Hook betrifft alle Repos, die ihn einbinden; der Abschnitt „Gemeinsame Hooks“ beschreibt, was dann zusätzlich zu tun ist. Entscheidungen, die die ganze Organisation betreffen, stehen als ADRs in [`nala-ai-web/docs/adr/`](https://github.com/wilde-natur-org-gGmbH/nala-ai-web/tree/develop/docs/adr); dieses Repo hat keine eigenen.
+
 ## Lizenz
 
-Noch nicht festgelegt. Der Vorschlag für dieses Repo steht in [`LICENSE.md`](LICENSE.md); er gilt erst, wenn der Project Owner ihn bestätigt.
+Lizenz: noch nicht festgelegt, Entscheidung offen. Der Vorschlag für dieses Repo steht in [`LICENSE.md`](LICENSE.md); er gilt erst, wenn der Project Owner ihn bestätigt.
+
+## Kontakt
+
+| Anliegen | Rolle | Weg |
+|---|---|---|
+| Hooks, Renovate-Preset, Vorlagen, CI dieses Repos | Tech Lead | Issue oder Pull Request in diesem Repo |
+| Meldeadressen, Lizenz, Veröffentlichung des Repos | Project Owner | über den Tech Lead |
+| Sicherheitslücke | Tech Lead | vertraulich nach [`SECURITY.md`](SECURITY.md), nie in einem Issue |

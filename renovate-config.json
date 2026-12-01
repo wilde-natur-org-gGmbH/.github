@@ -171,19 +171,25 @@
       "groupName": "ansible galaxy"
     },
     {
-      "description": "Automerge for minor, patch, digest and pin updates of every ecosystem, including security fixes of these update types. GitHub auto-merge (platformAutomerge) merges once the required checks of the ruleset are green; a repository without required checks must not use this preset. Updates that Renovate considers breaking are excluded, for example every update of a 0.x version (semantic versioning allows breaking changes there). minimumReleaseAge with internalChecksFilter strict means Renovate only proposes versions that are at least three days old, so GitHub auto-merge cannot skip the waiting time.",
+      "description": "Automerge for minor and patch updates of every ecosystem, including security fixes of these update types. GitHub auto-merge (platformAutomerge) merges once the required checks of the ruleset are green; a repository without required checks must switch automerge off in its own renovate.json (README). matchIsBreaking false leaves out updates that the versioning of the package marks as breaking, for npm and other semver packages every update of a 0.x version. minimumReleaseAge with internalChecksFilter strict means Renovate only proposes versions that are at least three days old, so GitHub auto-merge cannot skip the waiting time.",
       "matchUpdateTypes": [
         "minor",
-        "patch",
-        "digest",
-        "pin",
-        "pinDigest"
+        "patch"
       ],
       "matchIsBreaking": false,
       "automerge": true
     },
     {
-      "description": "Major updates, security fixes included, always get their own PR with the label major and are merged by hand. A new major version of a framework or runtime the whole project builds on needs an ADR first (docs/adr/README.md in nala-ai-web).",
+      "description": "Automerge for digest and pin updates. They keep the version and only fix or refresh the digest. Renovate sets no breaking flag for them, so they need their own rule without matchIsBreaking.",
+      "matchUpdateTypes": [
+        "digest",
+        "pin",
+        "pinDigest"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Major updates, security fixes included, always get their own PR with the label major and are merged by hand. A new major version of a framework or runtime the whole project builds on needs an ADR first (docs/adr/README.md in nala-ai-web). This rule must stay after the automerge rules: it is the only safeguard for majors whose versioning reports them as not breaking.",
       "matchUpdateTypes": [
         "major"
       ],

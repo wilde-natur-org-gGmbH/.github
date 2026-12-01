@@ -1,6 +1,6 @@
 ---
 owner: Project Owner
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-01
 ---
 
 # Lizenz
@@ -33,4 +33,4 @@ Sobald der Project Owner entschieden hat:
 
 ## Beiträge bis dahin
 
-Jeder neue Commit trägt eine Zeile `Signed-off-by` nach dem Developer Certificate of Origin (siehe [CONTRIBUTING.md](CONTRIBUTING.md)). Damit bestätigt jede Person, dass sie den Beitrag einbringen darf. Ob das für Beiträge reicht, die vor der Lizenzwahl entstehen, ist eine Rechtsfrage für die Organisation [OFFEN: Einschätzung des Project Owner, gegebenenfalls mit Rechtsberatung].
+Jeder neue Commit trägt eine Zeile `Signed-off-by` nach dem Developer Certificate of Origin (siehe [CONTRIBUTING.md](CONTRIBUTING.md)). Damit bestätigt jede Person, dass sie den Beitrag einbringen darf. Ob das für Beiträge reicht, die vor der Lizenzwahl entstehen, ist eine Rechtsfrage für die Organisation [OFFEN: Einschätzung, gegebenenfalls mit Rechtsberatung (zuständig: Project Owner)].

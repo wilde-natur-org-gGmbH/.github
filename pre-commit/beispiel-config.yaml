@@ -78,7 +78,7 @@ repos:
   # in a message (git commit --amend -s rewrites it).
   # rev must be a tag or a full commit SHA of the .github repository.
   - repo: https://github.com/wilde-natur-org-gGmbH/.github
-    rev: "TODO-commit-sha-or-tag"  # TODO: full commit SHA or tag of the .github repository
+    rev: "TODO-commit-sha-or-tag"  # TODO(Tech Lead, after this repository is tagged v0.1.0): full commit SHA of the tag
     hooks:
       - id: ki-hinweise
       - id: dco-signoff

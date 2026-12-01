@@ -1,6 +1,6 @@
 ---
 owner: Tech Lead
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-01
 ---
 
 # .github
@@ -136,17 +136,17 @@ Die Einstellungen von `vulnerabilityAlerts` setzt Renovate mit Vorrang vor allen
 
 ## Vor der Veröffentlichung ausfüllen
 
-Dieses Repo wird öffentlich. Vorher muss alles in dieser Liste erledigt sein; die Prüfung `placeholders` in der CI schlägt fehl, solange irgendwo im Repo `[OFFEN` oder `TODO` steht. Diese Liste ist vollständig: Jeder Platzhalter im Repo steht hier mit Datei und Zuständigkeit.
+Dieses Repo wird öffentlich. Vorher muss alles in dieser Liste erledigt sein; die Prüfung `placeholders` in der CI schlägt fehl, solange irgendwo im Repo ein offener Platzhalter oder eine To-do-Markierung steht (Suchmuster in `.github/workflows/ci.yml`, Job `placeholders`). Diese Liste ist vollständig: Jeder Platzhalter im Repo steht hier mit Datei und Zuständigkeit, und jeder Platzhalter im Text nennt selbst, wer ihn füllt (Stand Dienstag, 01.12.2026).
 
-| Platzhalter | Datei | Zuständig |
-|---|---|---|
-| Funktionsadresse für Meldungen zum Verhaltenskodex | `CODE_OF_CONDUCT.md`, Abschnitt „Durchsetzung“ | Project Owner |
-| Lizenz des übernommenen Textes des Verhaltenskodex bestätigen oder einen Kodex mit ausdrücklicher Lizenz wählen | `CODE_OF_CONDUCT.md`, Kommentar am Anfang | Tech Lead |
-| Funktionsadresse für Sicherheitsmeldungen | `SECURITY.md`, „So meldest du“ | Project Owner |
-| Fristen für Eingangsbestätigung (Vorschlag 5 Werktage) und erste Einschätzung (Vorschlag 10 Werktage) | `SECURITY.md`, „Was danach passiert“ | Project Owner |
-| Öffentlicher Kontaktweg der Organisation | `SUPPORT.md`, `profile/README.md` | Project Owner |
-| Reicht das DCO für Beiträge, die vor der Lizenzwahl entstehen? | `LICENSE.md`, „Beiträge bis dahin“ | Project Owner |
-| Tag `v0.1.0` dieses Repos anlegen und seinen Commit-SHA als `rev` eintragen | `pre-commit/beispiel-config.yaml` | Tech Lead |
+| Platzhalter | Datei | Was gebraucht wird | Zuständig |
+|---|---|---|---|
+| Funktionsadresse für Meldungen zum Verhaltenskodex | `CODE_OF_CONDUCT.md`, Abschnitt „Durchsetzung“ | eine Adresse der Organisation, die nicht an einer Person hängt und die der Project Owner liest | Project Owner |
+| Lizenz des übernommenen Textes des Verhaltenskodex | `CODE_OF_CONDUCT.md`, Kommentar am Anfang | schriftliche Auskunft der Maintainer des Contributor Covenant, oder ein anderer Kodex mit ausdrücklicher Lizenz. Weder das Repo der Quelle noch die Seite der Version 2.1 noch die FAQ nennen eine Lizenz für den Text (geprüft 25.11. und 01.12.2026) | Tech Lead |
+| Funktionsadresse für Sicherheitsmeldungen | `SECURITY.md`, „So meldest du“ | eine Adresse, die mindestens Tech Lead und Project Owner lesen | Project Owner |
+| Fristen für Eingangsbestätigung und erste Einschätzung | `SECURITY.md`, „Was danach passiert“ | Bestätigung oder Änderung der Vorschläge 5 und 10 Werktage | Project Owner |
+| Öffentlicher Kontaktweg der Organisation | `SUPPORT.md`, `profile/README.md` | Adresse oder Formular, über das Ideen, Fragen zu Messwerten und Anfragen zum Mitmachen ankommen; beide Dateien bekommen denselben Wert | Project Owner |
+| Reicht das DCO für Beiträge, die vor der Lizenzwahl entstehen? | `LICENSE.md`, „Beiträge bis dahin“ | Einschätzung, gegebenenfalls mit Rechtsberatung | Project Owner |
+| Commit-SHA des Tags `v0.1.0` als `rev` | `pre-commit/beispiel-config.yaml` | keine Eingabe von außen: den Tag nach dem Merge dieses Pull Requests auf `main` anlegen, dann den SHA eintragen | Tech Lead |
 
 Dazu kommen Schritte ohne Platzhalter im Text:
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared Renovate preset of wilde-natur-org-gGmbH. Use with: \"extends\": [\"local>wilde-natur-org-gGmbH/.github:renovate-config\"]",
+  "description": "Shared Renovate preset of wilde-natur-org-gGmbH. Use with: \"extends\": [\"local>wilde-natur-org-gGmbH/.github:renovate-config\"]. Minor, patch, digest and pin updates, lock file maintenance and non-major security fixes merge automatically once the required checks of the repository's ruleset are green; major updates always wait for a human.",
   "extends": [
     "config:recommended",
     ":semanticCommits",
@@ -22,7 +22,11 @@
     "no-changelog"
   ],
   "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
   "osvVulnerabilityAlerts": true,
+  "platformAutomerge": true,
+  "automergeType": "pr",
+  "automergeStrategy": "squash",
   "dependencyDashboard": {
     "enabled": true,
     "labels": [
@@ -33,17 +37,20 @@
     "enabled": true
   },
   "lockFileMaintenance": {
+    "description": "Monthly refresh of the lock files (schedule from :maintainLockFilesMonthly), merged automatically when the required checks are green. Lock file maintenance has no update type, so the packageRules below do not touch it.",
     "enabled": true,
     "automerge": true
   },
   "vulnerabilityAlerts": {
+    "description": "Security fixes from the repository's Dependabot alerts (needs Dependabot alerts enabled and the Renovate app allowed to read them) and from osv.dev. Renovate applies these settings with priority over all packageRules, so automerge is deliberately not set here: it would also merge major security fixes. Whether a security fix merges automatically is decided by its update type in packageRules. prConcurrentLimit 5 keeps at most five security PRs open at a time (on top of the regular PRs), so a backlog of alerts arrives step by step instead of all at once.",
     "enabled": true,
     "labels": [
       "dependencies",
       "security"
     ],
     "semanticCommitType": "fix",
-    "minimumReleaseAge": null
+    "minimumReleaseAge": null,
+    "prConcurrentLimit": 5
   },
   "packageRules": [
     {
@@ -55,7 +62,7 @@
       "semanticCommitScope": "deps"
     },
     {
-      "description": "npm: minor and patch of runtime dependencies in one PR, merged by hand",
+      "description": "npm: minor and patch of runtime dependencies in one PR",
       "matchCategories": [
         "js"
       ],
@@ -66,7 +73,7 @@
       "groupName": "npm runtime minor and patch"
     },
     {
-      "description": "npm: minor and patch of devDependencies in one PR, merged automatically when CI is green",
+      "description": "npm: minor and patch of devDependencies in their own PR, so that a failing runtime update does not hold back the development tools",
       "matchCategories": [
         "js"
       ],
@@ -77,11 +84,10 @@
         "minor",
         "patch"
       ],
-      "groupName": "npm dev minor and patch",
-      "automerge": true
+      "groupName": "npm dev minor and patch"
     },
     {
-      "description": "Python: minor and patch of runtime dependencies in one PR, merged by hand",
+      "description": "Python: minor and patch of runtime dependencies in one PR",
       "matchCategories": [
         "python"
       ],
@@ -92,7 +98,7 @@
       "groupName": "pip runtime minor and patch"
     },
     {
-      "description": "Python: minor and patch of development requirements in one PR, merged automatically when CI is green",
+      "description": "Python: minor and patch of development requirements in their own PR",
       "matchCategories": [
         "python"
       ],
@@ -103,11 +109,10 @@
         "minor",
         "patch"
       ],
-      "groupName": "pip dev minor and patch",
-      "automerge": true
+      "groupName": "pip dev minor and patch"
     },
     {
-      "description": "GitHub Actions: minor, patch and digest updates in one PR, merged automatically when CI is green",
+      "description": "GitHub Actions: minor, patch, digest and pin updates in one PR",
       "matchManagers": [
         "github-actions"
       ],
@@ -118,11 +123,10 @@
         "pin",
         "pinDigest"
       ],
-      "groupName": "github actions",
-      "automerge": true
+      "groupName": "github actions"
     },
     {
-      "description": "pre-commit hooks are development tools: minor and patch in one PR, merged automatically when CI is green",
+      "description": "pre-commit hooks: minor, patch and digest updates in one PR",
       "matchManagers": [
         "pre-commit"
       ],
@@ -131,11 +135,10 @@
         "patch",
         "digest"
       ],
-      "groupName": "pre-commit hooks",
-      "automerge": true
+      "groupName": "pre-commit hooks"
     },
     {
-      "description": "Docker images (Dockerfile, Compose): minor, patch and digest updates in one PR, merged by hand",
+      "description": "Docker images (Dockerfile, Compose): minor, patch and digest updates in one PR",
       "matchCategories": [
         "docker"
       ],
@@ -147,7 +150,7 @@
       "groupName": "docker images"
     },
     {
-      "description": "OpenTofu providers and modules: minor and patch in one PR, merged by hand",
+      "description": "OpenTofu providers and modules: minor and patch in one PR",
       "matchCategories": [
         "terraform"
       ],
@@ -158,7 +161,7 @@
       "groupName": "opentofu providers"
     },
     {
-      "description": "Ansible Galaxy roles and collections: minor and patch in one PR, merged by hand",
+      "description": "Ansible Galaxy roles and collections: minor and patch in one PR",
       "matchManagers": [
         "ansible-galaxy"
       ],
@@ -169,11 +172,32 @@
       "groupName": "ansible galaxy"
     },
     {
-      "description": "Major updates always get their own PR and are merged by hand",
+      "description": "Automerge for minor and patch updates of every ecosystem, including security fixes of these update types. GitHub auto-merge (platformAutomerge) merges once the required checks of the ruleset are green; a repository without required checks must switch automerge off in its own renovate.json (README). matchIsBreaking false leaves out updates that the versioning of the package marks as breaking, for npm and other semver packages every update of a 0.x version. minimumReleaseAge with internalChecksFilter strict means Renovate only proposes versions that are at least three days old, so GitHub auto-merge cannot skip the waiting time.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "matchIsBreaking": false,
+      "automerge": true
+    },
+    {
+      "description": "Automerge for digest and pin updates. They keep the version and only fix or refresh the digest. Renovate sets no breaking flag for them, so they need their own rule without matchIsBreaking.",
+      "matchUpdateTypes": [
+        "digest",
+        "pin",
+        "pinDigest"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Major updates, security fixes included, always get their own PR with the label major and are merged by hand. A new major version of a framework or runtime the whole project builds on needs an ADR first (docs/adr/README.md in nala-ai-web). This rule must stay after the automerge rules: it is the only safeguard for majors whose versioning reports them as not breaking.",
       "matchUpdateTypes": [
         "major"
       ],
-      "automerge": false
+      "automerge": false,
+      "addLabels": [
+        "major"
+      ]
     }
   ]
 }

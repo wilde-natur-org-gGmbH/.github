@@ -103,23 +103,36 @@ Ein Repo übernimmt das Preset in seiner `renovate.json`:
 |---|---|
 | Ziel-Branch | `baseBranchPatterns: ["develop"]` (früher `baseBranches`) |
 | Zeitplan | Sonntag 20 Uhr bis Montag 6 Uhr, Zeitzone Europe/Berlin; landet vor dem Showcase am Montag |
-| Gruppen | Minor und Patch je Ökosystem in einem PR: npm, pip, GitHub Actions, Docker, OpenTofu-Provider, Ansible Galaxy, pre-commit-Hooks. Entwicklungsabhängigkeiten bilden eine eigene Gruppe, damit sie automatisch gemergt werden können. Die Gruppennamen sind schlichte englische Wörter ohne Klammern und Umlaute (zum Beispiel `npm dev minor and patch`), damit Branch-Namen und PR-Titel sauber bleiben. |
-| Wartezeit | Eine neue Version wird erst vorgeschlagen, wenn sie mindestens drei Tage alt ist (`minimumReleaseAge`). Sicherheitsupdates warten nicht. |
-| Automatischer Merge | Minor und Patch bei Entwicklungsabhängigkeiten (npm `devDependencies`, `requirements-dev*.txt`), GitHub Actions, pre-commit-Hooks und Lock-Datei-Pflege, sobald die Pflicht-Prüfungen grün sind. Major nie. |
+| Gruppen | Minor und Patch je Ökosystem in einem PR: npm, pip, GitHub Actions, Docker, OpenTofu-Provider, Ansible Galaxy, pre-commit-Hooks. Entwicklungsabhängigkeiten bilden eine eigene Gruppe, damit ein roter Laufzeit-PR die Werkzeuge nicht aufhält. Die Gruppennamen sind schlichte englische Wörter ohne Klammern und Umlaute (zum Beispiel `npm dev minor and patch`), damit Branch-Namen und PR-Titel sauber bleiben. |
+| Wartezeit | Eine neue Version wird erst vorgeschlagen, wenn sie mindestens drei Tage alt ist (`minimumReleaseAge` mit `internalChecksFilter: strict`). Jüngere Versionen bekommen gar keinen PR, deshalb kann auch der automatische Merge die Wartezeit nicht überspringen. Sicherheitsupdates warten nicht. Bei der Lock-Datei-Pflege hängt die Wartezeit davon ab, ob der Paketmanager sie selbst durchsetzt (Renovate-Doku „Minimum Release Age“, geprüft am 01.12.2026). |
+| Automatischer Merge | Siehe die Tabelle darunter. Gemergt wird über die Auto-Merge-Funktion von GitHub (`platformAutomerge`) mit Squash, sobald die Pflicht-Prüfungen des Rulesets grün sind. |
 | Festnageln | GitHub Actions und Docker-Images auf Digest (`helpers:pinGitHubActionDigests`, `docker:pinDigests`) |
 | Lock-Dateien | Pflege einmal im Monat (`:maintainLockFilesMonthly`, am Monatsersten vor 4 Uhr) |
-| Sicherheitslücken | sofort, außerhalb des Zeitplans und ohne Wartezeit, Typ `fix(deps)`, Labels `dependencies` und `security`. Quellen: die Dependabot-Alerts des Repos (`vulnerabilityAlerts`) und zusätzlich die Datenbank osv.dev (`osvVulnerabilityAlerts`; in Renovate 44 als experimentell markiert) |
+| Sicherheitslücken | sofort, außerhalb des Zeitplans und ohne Wartezeit, Typ `fix(deps)`, Labels `dependencies` und `security`. Quellen: die Dependabot-Alerts des Repos (`vulnerabilityAlerts`) und zusätzlich die Datenbank osv.dev (`osvVulnerabilityAlerts`; in Renovate 44 als experimentell markiert). Höchstens fünf Sicherheits-PRs gleichzeitig offen (`vulnerabilityAlerts.prConcurrentLimit`), zusätzlich zu den übrigen PRs |
 | Übersicht | Dependency Dashboard als Issue |
 | Labels | `dependencies`, `no-changelog` |
 | Commits | `chore(deps): …` (`:semanticCommits`) |
 
+Welche Updates automatisch gemergt werden:
+
+| Update | Automatischer Merge | Grund |
+|---|---|---|
+| Minor, Patch, Digest, Pin (alle Ökosysteme, Laufzeit wie Entwicklung) | ja; Minor und Patch nur, wenn Renovate sie nicht als inkompatibel einstuft (Zeile `0.x`) | geringes Risiko; die Pflicht-Prüfungen und die drei Tage Wartezeit fangen den Rest ab |
+| Lock-Datei-Pflege (monatlich) | ja | ändert nur transitive Versionen innerhalb der erlaubten Bereiche |
+| Sicherheitsupdate, kein Major | ja, ohne Wartezeit und außerhalb des Zeitplans | eine bekannte Lücke soll nicht bis zum nächsten Review offen bleiben |
+| Major, auch als Sicherheitsupdate | nein, Label `major` | Breaking Changes; ein neues Major eines Frameworks oder einer Laufzeit braucht vorher eine ADR (`docs/adr/README.md` in `nala-ai-web`) |
+| Minor und Patch einer `0.x`-Version bei npm-Paketen und Paketen mit Versionierung `semver` | nein | Renovate wertet sie als möglicherweise inkompatibel (`matchIsBreaking`), weil Semantic Versioning unter 1.0 jede Änderung erlaubt. Für Python-Pakete und Ansible (PEP 440), Docker-Images, OpenTofu-Provider und GitHub Actions gilt das nicht; dort entscheidet allein die Update-Art. |
+
+Die Einstellungen von `vulnerabilityAlerts` setzt Renovate mit Vorrang vor allen `packageRules` durch. `automerge` steht deshalb bewusst nicht dort, sonst würden auch Major-Sicherheitsupdates automatisch gemergt. Ob ein Sicherheitsupdate gemergt wird, entscheidet seine Update-Art in den `packageRules` (Renovate-Quellcode `lib/workers/repository/init/vulnerability.ts`, `force`, geprüft am 01.12.2026).
+
 **Voraussetzungen im Repo, sonst greift das Preset nicht wie beschrieben:**
 
 - Der Branch `develop` existiert. Ein Repo ohne `develop` setzt in seiner `renovate.json` zusätzlich `"baseBranchPatterns": ["$default"]`.
-- Die Labels `dependencies`, `no-changelog` und `security` existieren.
-- Das Ruleset verlangt grüne Pflicht-Prüfungen. Ohne sie könnte GitHub einen Renovate-PR auch bei roter CI automatisch mergen (Renovate-Doku zu `automerge`, geprüft am 25.11.2026).
-- Für Sicherheits-PRs sind Dependency Graph und Dependabot Alerts im Repo eingeschaltet, und die Renovate-App darf Dependabot Alerts lesen. `vulnerabilityAlerts` wirkt nur mit eingeschalteten Dependabot Alerts; sie werden beim Einrichten jedes Repos eingeschaltet. Die Version-Updates von Dependabot bleiben aus.
-- Ein Sicherheits-PR trägt bewusst nicht `no-changelog`. Die Changelog-Prüfung verlangt also ein Fragment (Art `sicherheit`), und das legt der Tech Lead beim Review auf dem Branch von Renovate an, weil Renovate keine Fragmente schreibt. Das Fragment kommt erst kurz vor dem Merge dazu: Renovate aktualisiert einen Branch mit fremden Commits nicht mehr von selbst, und das Kästchen zum Neuaufsetzen im PR verwirft den Commit mit dem Fragment.
+- Die Labels `dependencies`, `no-changelog`, `security` und `major` existieren.
+- Das Ruleset verlangt grüne Pflicht-Prüfungen, und „Allow auto-merge“ ist in den Repo-Einstellungen an. Ohne Pflicht-Prüfungen könnte GitHub einen Renovate-PR auch bei roter CI automatisch mergen (Renovate-Doku zu `automerge` und `platformAutomerge`, geprüft am 01.12.2026). Ein Repo ohne Pflicht-Prüfungen schaltet den automatischen Merge in seiner `renovate.json` ab, bis das Ruleset steht: `"lockFileMaintenance": {"automerge": false}` und als letzte Regel `"packageRules": [{"matchPackageNames": ["*"], "automerge": false}]`. Ein einfaches `"automerge": false` auf oberster Ebene reicht nicht, weil die `packageRules` des Presets es überschreiben.
+- Squash ist als Merge-Art erlaubt (`automergeStrategy: squash`).
+- Für Sicherheits-PRs sind Dependency Graph und Dependabot Alerts im Repo eingeschaltet, und die Renovate-App darf Dependabot Alerts lesen (Berechtigung `vulnerability_alerts: read`, geprüft am 01.12.2026). `vulnerabilityAlerts` wirkt nur mit eingeschalteten Dependabot Alerts. Die Version-Updates und die Sicherheits-PRs von Dependabot bleiben aus, sonst entstehen doppelte PRs.
+- Pull Requests von Renovate brauchen kein Changelog-Fragment, auch Sicherheitsupdates nicht. In `nala-ai-web` listen die Release Notes Sicherheitsupdates von Renovate in einem eigenen Abschnitt (CONTRIBUTING.md dort, „Changelog-Fragmente“).
 
 ## Vor der Veröffentlichung ausfüllen
 

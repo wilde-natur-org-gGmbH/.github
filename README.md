@@ -108,7 +108,7 @@ Ein Repo übernimmt das Preset in seiner `renovate.json`:
 | Automatischer Merge | Siehe die Tabelle darunter. Gemergt wird über die Auto-Merge-Funktion von GitHub (`platformAutomerge`) mit Squash, sobald die Pflicht-Prüfungen des Rulesets grün sind. |
 | Festnageln | GitHub Actions und Docker-Images auf Digest (`helpers:pinGitHubActionDigests`, `docker:pinDigests`) |
 | Lock-Dateien | Pflege einmal im Monat (`:maintainLockFilesMonthly`, am Monatsersten vor 4 Uhr) |
-| Sicherheitslücken | sofort, außerhalb des Zeitplans und ohne Wartezeit, Typ `fix(deps)`, Labels `dependencies` und `security`. Quellen: die Dependabot-Alerts des Repos (`vulnerabilityAlerts`) und zusätzlich die Datenbank osv.dev (`osvVulnerabilityAlerts`; in Renovate 44 als experimentell markiert) |
+| Sicherheitslücken | sofort, außerhalb des Zeitplans und ohne Wartezeit, Typ `fix(deps)`, Labels `dependencies` und `security`. Quellen: die Dependabot-Alerts des Repos (`vulnerabilityAlerts`) und zusätzlich die Datenbank osv.dev (`osvVulnerabilityAlerts`; in Renovate 44 als experimentell markiert). Höchstens fünf Sicherheits-PRs gleichzeitig offen (`vulnerabilityAlerts.prConcurrentLimit`), zusätzlich zu den übrigen PRs |
 | Übersicht | Dependency Dashboard als Issue |
 | Labels | `dependencies`, `no-changelog` |
 | Commits | `chore(deps): …` (`:semanticCommits`) |

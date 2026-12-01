@@ -42,14 +42,15 @@
     "automerge": true
   },
   "vulnerabilityAlerts": {
-    "description": "Security fixes from the repository's Dependabot alerts (needs Dependabot alerts enabled and the Renovate app allowed to read them) and from osv.dev. Renovate applies these settings with priority over all packageRules, so automerge is deliberately not set here: it would also merge major security fixes. Whether a security fix merges automatically is decided by its update type in packageRules.",
+    "description": "Security fixes from the repository's Dependabot alerts (needs Dependabot alerts enabled and the Renovate app allowed to read them) and from osv.dev. Renovate applies these settings with priority over all packageRules, so automerge is deliberately not set here: it would also merge major security fixes. Whether a security fix merges automatically is decided by its update type in packageRules. prConcurrentLimit 5 keeps at most five security PRs open at a time (on top of the regular PRs), so a backlog of alerts arrives step by step instead of all at once.",
     "enabled": true,
     "labels": [
       "dependencies",
       "security"
     ],
     "semanticCommitType": "fix",
-    "minimumReleaseAge": null
+    "minimumReleaseAge": null,
+    "prConcurrentLimit": 5
   },
   "packageRules": [
     {

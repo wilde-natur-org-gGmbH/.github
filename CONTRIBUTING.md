@@ -70,7 +70,7 @@ Jeder Commit in jedem Repo folgt [Conventional Commits](https://www.conventional
 | Teil | Erlaubt |
 |---|---|
 | Typ | `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert` |
-| Bereich in `nala-ai-web` | `frontend`, `backend`, `ttn`, `api`, `docs`, `deps`, `ci`, `release` (nur Release-Workflow), `playbook` (bis Ansible nach `nala-infrastructure` umgezogen ist); Lizenzprüfung und SBOM laufen unter `ci` |
+| Bereich in `nala-ai-web` | `frontend`, `backend`, `ttn`, `api`, `docs`, `deps`, `ci`, `release` (nur Release-Workflow); Lizenzprüfung und SBOM laufen unter `ci` |
 | Bereich in `nala-infrastructure` | `tofu`, `ansible`, `ttn`, `grafana`, `dns`, `ci`, `deps` |
 | Inkompatible Änderung | `!` nach dem Typ, zum Beispiel `feat(api)!: …`, oder Fußzeile `BREAKING CHANGE: …` |
 | Verweis auf ein Issue | Fußzeile `Refs: #123` oder `Closes: #123` |

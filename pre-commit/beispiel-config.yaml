@@ -78,7 +78,7 @@ repos:
   # in a message (git commit --amend -s rewrites it).
   # rev must be a tag or a full commit SHA of the .github repository.
   - repo: https://github.com/wilde-natur-org-gGmbH/.github
-    rev: c6482e3820c15103b95dcb589a07f3655cbb88e4  # frozen: v0.1.0
+    rev: bb6e7f7fbf85df8e893b3865f8a5d7ac3c0088c2  # frozen: v0.1.1
     hooks:
       - id: ki-hinweise
       - id: dco-signoff

@@ -10,9 +10,6 @@
     "docker:pinDigests",
     ":maintainLockFilesMonthly"
   ],
-  "baseBranchPatterns": [
-    "develop"
-  ],
   "schedule": [
     "* 20-23 * * 0",
     "* 0-5 * * 1"

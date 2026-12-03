@@ -1,6 +1,6 @@
 ---
 owner: Project Owner
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-03
 ---
 
 # NALA: offene Gewässerüberwachung für kleine Flüsse
@@ -24,4 +24,4 @@ Wir freuen uns über Menschen, die mitentwickeln, testen oder die Doku verbesser
 - Wohin mit Fragen: [SUPPORT.md](https://github.com/wilde-natur-org-gGmbH/.github/blob/main/SUPPORT.md)
 - Sicherheitslücke gefunden: bitte vertraulich nach [SECURITY.md](https://github.com/wilde-natur-org-gGmbH/.github/blob/main/SECURITY.md)
 
-Kontakt für Interessierte: [OFFEN: öffentlicher Kontaktweg der Organisation, zum Beispiel Kontaktformular auf wilde-natur.org (zuständig: Project Owner)].
+Kontakt für Interessierte: [Kontaktseite von wilde-natur.org](https://wilde-natur.org/kontakt/).

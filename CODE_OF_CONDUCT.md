@@ -1,107 +1,55 @@
 ---
 owner: Project Owner
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-03
 ---
 
 <!--
-Quelle: offizielle deutsche Übersetzung des Contributor Covenant 2.1,
-https://github.com/EthicalSource/contributor_covenant, Datei
-content/version/2/1/code_of_conduct.de.md, Commit e0324b3 (21.07.2025),
-abgerufen am 25.11.2026. Der Abschnitt „Bezug“ am Ende ist die verlangte
-Namensnennung und bleibt unverändert.
-
-Lizenz des Textes, geprüft am 25.11.2026: Die Datei LICENSE.md des Repos
-EthicalSource/contributor_covenant ist die Hippocratic License 3.0 und gilt
-für das Projekt; die Seite der Version 2.1 auf contributor-covenant.org nennt
-für den Text keine Lizenz, nur die Namensnennung. Ob der Text unter CC BY 4.0
-steht, ist nicht bestätigt. Erneut geprüft am 01.12.2026: Auch die FAQ auf
-contributor-covenant.org nennt keine Lizenz für den Text.
-[OFFEN: Lizenz des Textes bei den Maintainern erfragen oder einen
-Verhaltenskodex mit ausdrücklicher Lizenz wählen (zuständig: Tech Lead)].
-
-Geändert ist nur die Kontaktangabe im Abschnitt „Durchsetzung“.
+Eigener Text der wilde-natur.org gGmbH, geschrieben am 03.12.2026. Er ersetzt
+die Übersetzung des Contributor Covenant 2.1, weil für deren Text keine Lizenz
+bestätigt war (geprüft am 25.11. und 01.12.2026). Der Text steht unter
+derselben Lizenz wie dieses Repo.
 -->
 
-Dieser Verhaltenskodex gilt in allen Repos, Issues, Pull Requests, Terminen und Kanälen der wilde-natur.org gGmbH. Zuständig für die Durchsetzung ist der Project Owner der Organisation. Der Text unten ist die offizielle deutsche Übersetzung des Contributor Covenant 2.1; eingesetzt ist nur die Kontaktangabe.
+# Verhaltenskodex
 
-# Vereinbarung über Verhaltenskodex für Mitwirkende
+NALA lebt von Menschen, die ihre Zeit freiwillig einbringen: in Vereinen, an
+Messstationen, in der Entwicklung und in der Fachabstimmung. Damit das gut
+geht, halten wir uns an ein paar Regeln. Sie gelten in allen Repos, Issues,
+Pull Requests, Terminen und Kanälen der wilde-natur.org gGmbH und überall, wo
+jemand für NALA auftritt.
 
-## Unsere Verpflichtung
+## Wie wir miteinander umgehen
 
-Wir als Mitglieder, Teilnehmende und Verantwortliche unserer Gemeinschaft verpflichten uns, allen Teilnehmenden an dem Projekt und unserer Gemeinschaft eine belästigungsfreie Beteiligung, unabhängig von Alter, Körpergröße, Behinderung, ethnischer Zuordnung, Geschlechtermerkmalen, -identität und -ausdruck, Grad der Erfahrung, Bildung, sozialem Status, Nationalität, persönlicher Erscheinung, Rasse, Kaste, Hautfarbe, Religion oder sexueller Identität und Orientierung zu ermöglichen.
+- Wir sind freundlich und geduldig, auch mit Fragen, die schon oft gestellt wurden.
+- Wir kritisieren Arbeit und Entscheidungen, nicht Menschen.
+- Wir nehmen Hinweise an, ohne sie als Angriff zu verstehen, und sagen, wenn wir etwas anders sehen.
+- Wir gehen davon aus, dass andere es gut meinen, und fragen nach, bevor wir urteilen.
+- Wir geben weiter, was wir wissen, und schreiben es dort auf, wo andere es finden.
 
-Wir verpflichten uns, in einer Weise zu handeln und zu interagieren, die zu einer offenen, einladenden, vielfältigen, inklusiven und gesunden Gemeinschaft beiträgt.
+## Was wir nicht dulden
 
-## Unsere Standards
+- Beleidigungen, Herabsetzungen und Belästigung, öffentlich wie privat
+- Abwertung wegen Herkunft, Geschlecht, sexueller Orientierung, Behinderung, Alter, Religion, Aussehen oder Erfahrung
+- sexualisierte Sprache oder Bilder und unerwünschte Annäherung
+- Drohungen und das gezielte Stören von Diskussionen
+- das Veröffentlichen privater Daten anderer ohne deren Zustimmung
 
-Beispiele für Verhaltensweisen, die zu einem positiven Umfeld für unsere Gemeinschaft beitragen, sind:
+## Melden
 
-* Einfühlungsvermögen und Freundlichkeit gegenüber anderen Menschen zeigen
-* Unterschiedliche Meinungen, Standpunkte und Erfahrungen respektieren
-* Konstruktives Feedback geben und würdevoll annehmen
-* Verantwortung übernehmen und uns bei denjenigen entschuldigen, die von unseren Fehlern betroffen sind, und aus den Erfahrungen lernen
-* Konzentration auf das, was nicht nur für uns als Individuen, sondern für die gesamte Gemeinschaft das Beste ist
+Wenn du etwas erlebst oder beobachtest, das gegen diesen Kodex verstößt,
+schreib an den Tech Lead: Frank Trauernicht, <frank.trauernicht@it-titans.de>.
+Betrifft die Meldung den Tech Lead selbst, wende dich über die
+[Kontaktseite von wilde-natur.org](https://wilde-natur.org/kontakt/) an den
+Project Owner.
 
-Beispiele für inakzeptables Verhalten sind:
+Wir behandeln jede Meldung vertraulich. Wer meldet, hat dadurch keine
+Nachteile.
 
-* Die Verwendung sexualisierter Sprache, Bilder oder Symbolik sowie unerwünschte Versuche sexueller Annäherung
-* Beleidigende oder abwertende Kommentare, persönliche oder politische Angriffe und Trollen
-* Öffentliche oder private Belästigungen
-* Das Veröffentlichen von privaten Informationen Anderer, wie zum Beispiel physische oder elektronische Adressen, ohne deren ausdrückliche Erlaubnis
-* Anderes Verhalten, welches in einem professionellen Umfeld begründet als unangemessen betrachtet werden kann
+## Was dann passiert
 
-## Verantwortlichkeiten bei der Durchsetzung
-
-Die Gemeinschaftsleitung ist verantwortlich dafür, unsere Standards für ein akzeptables Verhalten klarzustellen und wird angemessen und fair korrigierende Maßnahmen ergreifen um auf jegliches Verhalten, das sie für unangemessen, bedrohlich oder beleidigend hält, zu reagieren.
-
-Die Gemeinschaftsleitung hat das Recht und die Verantwortung, Kommentare, Commits, Code, Wiki-Bearbeitungen, Support-Tickets und andere Beiträge, die nicht mit diesem Verhaltenskodex vereinbar sind, zu entfernen, zu bearbeiten oder abzulehnen, und wird die Gründe für eine Mäßigung mitteilen, wenn es angebracht ist.
-
-## Geltungsbereich
-
-Dieser Verhaltenskodex gilt für alle Gemeinschaftsbereiche und gilt auch, wenn eine Einzelperson die Gemeinschaft offiziell in öffentlichen Bereichen vertritt. Beispiele für die Repräsentation unserer Gemeinschaft sind die Verwendung einer offiziellen E-Mail-Adresse, das Posten über ein offizielles Social-Media-Konto oder das Auftreten als ernannte Vertretung bei einer Online-oder Offline-Veranstaltung.
-
-## Durchsetzung
-
-Fälle von missbräuchlichem, belästigendem oder anderweitig inakzeptablem Verhalten können unter [OFFEN: Funktionsadresse für Meldungen zum Verhaltenskodex, zum Beispiel verhaltenskodex@… (zuständig: Project Owner)] der für die Durchsetzung zuständigen Gemeinschaftsleitung gemeldet werden. Alle Beschwerden werden zeitnah und fair geprüft und ermittelt.
-
-Die gesamte Gemeinschaftsleitung ist verpflichtet, die Privatsphäre und die Sicherheit derjenigen, die einen Vorfall gemeldet haben, zu respektieren.
-
-## Durchsetzungsrichtlinien
-
-Die Gemeinschaftsleitung wird sich bei der Bestimmung der Konsequenzen für jede Handlung, die ihrer Ansicht nach gegen diesen Verhaltenskodex verstößt, an diese Richtlinien über die Auswirkungen in der Gemeinschaft halten:
-
-### 1. Berichtigung
-
-**Auswirkungen in der Gemeinschaft**: Verwendung unangemessener Sprache oder anderes Verhalten, das in der Gemeinschaft als unprofessionell oder unwillkommen gilt.
-
-**Folge**: Eine private, schriftliche Verwarnung der Gemeinschaftsleitung, die Klarheit über die Art des Verstoßes und eine Erklärung dafür bietet, warum das Verhalten unangemessen war. Eine öffentliche Entschuldigung kann verlangt werden.
-
-### 2. Verwarnung
-
-**Auswirkungen in der Gemeinschaft**: Eine Verletzung durch einen einzelnen Vorfall oder eine Reihe von Handlungen.
-
-**Folge**: Eine Warnung mit Konsequenzen bei wiederholtem Fehlverhalten. Keine Interaktion mit den beteiligten Personen, einschließlich unaufgeforderter Interaktion mit denjenigen, die den Verhaltenskodex durchsetzen, für einen bestimmten Zeitraum. Dazu gehört die Vermeidung von Interaktionen in Gemeinschaftsräumen sowie in externen Kanälen wie sozialen Medien. Ein Verstoß gegen diese Bedingungen kann zu einem vorübergehenden oder dauerhaften Verbot führen.
-
-### 3. Vorübergehender Ausschluss
-
-**Auswirkungen in der Gemeinschaft**: Eine schwerwiegende Verletzung von Gemeinschaftsstandards, einschließlich anhaltend unangemessenen Verhaltens.
-
-**Folge**: Ein zeitlich begrenztes Verbot jeglicher Art von Interaktion oder öffentlicher Kommunikation mit der Gemeinschaft. Während dieses Zeitraums ist keine öffentliche oder private Interaktion mit den beteiligten Personen erlaubt. Auch keine unaufgeforderte Interaktion mit denjenigen, die den Verhaltenskodex durchsetzen. Ein Verstoß gegen diese Bedingungen kann zu einem dauerhaften Verbot führen.
-
-### 4. Dauerhafter Ausschluss
-
-**Auswirkungen in der Gemeinschaft**: Aufzeigen eines Musters von Verletzungen der Gemeinschaftsstandards, einschließlich anhaltend unangemessenen Verhaltens, Belästigung einer Person oder Aggression gegen oder Herabsetzung von Gruppen von Personen.
-
-**Folge**: Ein dauerhaftes Verbot jeglicher Art von öffentlicher Interaktion innerhalb der Gemeinschaft.
-
-## Bezug
-
-Dieser Verhaltenskodex basiert auf dem [Contributor Covenant][homepage], Version 2.1, verfügbar unter [https://www.contributor-covenant.org/version/2/1/code_of_conduct.html][v2.1].
-
-Community Impact Guidelines wurden von [Mozillas Code of Conduct Enforcement Ladder][mozilla] inspiriert.
-
-Antworten auf häufig gestellte Fragen zu diesem Verhaltenskodex finden Sie in den häufig gestellten Fragen unter <https://www.contributor-covenant.org/faq> (in Englisch). Andere Übersetzungen sind verfügbar unter <https://www.contributor-covenant.org/translations>.
-
-[homepage]: https://www.contributor-covenant.org
-[v2.1]: https://www.contributor-covenant.org/version/2/1/code_of_conduct.html
-[mozilla]: https://github.com/mozilla/inclusion
+Tech Lead und Project Owner sehen sich jede Meldung an und sprechen mit den
+Beteiligten. Je nach Schwere reicht die Folge von einem Hinweis über eine
+Verwarnung bis zum vorübergehenden oder dauerhaften Ausschluss aus den Kanälen
+und Repos. Beiträge, die gegen den Kodex verstoßen, dürfen wir bearbeiten,
+ausblenden oder löschen. Wir sagen den Betroffenen, was wir entschieden haben
+und warum.

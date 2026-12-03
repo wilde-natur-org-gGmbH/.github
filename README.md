@@ -1,6 +1,6 @@
 ---
 owner: Tech Lead
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-03
 ---
 
 # .github
@@ -111,7 +111,7 @@ Ein Repo übernimmt das Preset in seiner `renovate.json`:
 
 | Regel | Einstellung im Preset |
 |---|---|
-| Ziel-Branch | `baseBranchPatterns: ["develop"]` (früher `baseBranches`) |
+| Ziel-Branch | keine Vorgabe: Renovate nimmt den Standard-Branch des Repos. `nala-ai-web` setzt `develop` in seiner eigenen `renovate.json` (`baseBranchPatterns`), die übrigen Repos arbeiten auf `main` |
 | Zeitplan | Sonntag 20 Uhr bis Montag 6 Uhr, Zeitzone Europe/Berlin; landet vor dem Showcase am Montag |
 | Gruppen | Minor und Patch je Ökosystem in einem PR: npm, pip, GitHub Actions, Docker, OpenTofu-Provider, Ansible Galaxy, pre-commit-Hooks. Entwicklungsabhängigkeiten bilden eine eigene Gruppe, damit ein roter Laufzeit-PR die Werkzeuge nicht aufhält. Die Gruppennamen sind schlichte englische Wörter ohne Klammern und Umlaute (zum Beispiel `npm dev minor and patch`), damit Branch-Namen und PR-Titel sauber bleiben. |
 | Wartezeit | Eine neue Version wird erst vorgeschlagen, wenn sie mindestens drei Tage alt ist (`minimumReleaseAge` mit `internalChecksFilter: strict`). Jüngere Versionen bekommen gar keinen PR, deshalb kann auch der automatische Merge die Wartezeit nicht überspringen. Sicherheitsupdates warten nicht. Bei der Lock-Datei-Pflege hängt die Wartezeit davon ab, ob der Paketmanager sie selbst durchsetzt (Renovate-Doku „Minimum Release Age“, geprüft am 01.12.2026). |
@@ -137,7 +137,6 @@ Die Einstellungen von `vulnerabilityAlerts` setzt Renovate mit Vorrang vor allen
 
 **Voraussetzungen im Repo, sonst greift das Preset nicht wie beschrieben:**
 
-- Der Branch `develop` existiert. Ein Repo ohne `develop` setzt in seiner `renovate.json` zusätzlich `"baseBranchPatterns": ["$default"]`.
 - Die Labels `dependencies`, `no-changelog`, `security` und `major` existieren.
 - Das Ruleset verlangt grüne Pflicht-Prüfungen, und „Allow auto-merge“ ist in den Repo-Einstellungen an. Ohne Pflicht-Prüfungen könnte GitHub einen Renovate-PR auch bei roter CI automatisch mergen (Renovate-Doku zu `automerge` und `platformAutomerge`, geprüft am 01.12.2026). Ein Repo ohne Pflicht-Prüfungen schaltet den automatischen Merge in seiner `renovate.json` ab, bis das Ruleset steht: `"lockFileMaintenance": {"automerge": false}` und als letzte Regel `"packageRules": [{"matchPackageNames": ["*"], "automerge": false}]`. Ein einfaches `"automerge": false` auf oberster Ebene reicht nicht, weil die `packageRules` des Presets es überschreiben.
 - Squash ist als Merge-Art erlaubt (`automergeStrategy: squash`).

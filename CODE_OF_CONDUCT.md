@@ -1,6 +1,6 @@
 ---
 owner: Project Owner
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-01
 ---
 
 <!--
@@ -14,8 +14,10 @@ Lizenz des Textes, geprüft am 25.11.2026: Die Datei LICENSE.md des Repos
 EthicalSource/contributor_covenant ist die Hippocratic License 3.0 und gilt
 für das Projekt; die Seite der Version 2.1 auf contributor-covenant.org nennt
 für den Text keine Lizenz, nur die Namensnennung. Ob der Text unter CC BY 4.0
-steht, ist nicht bestätigt [OFFEN: Lizenz des Textes bei den Maintainern
-erfragen oder einen Verhaltenskodex mit ausdrücklicher Lizenz wählen].
+steht, ist nicht bestätigt. Erneut geprüft am 01.12.2026: Auch die FAQ auf
+contributor-covenant.org nennt keine Lizenz für den Text.
+[OFFEN: Lizenz des Textes bei den Maintainern erfragen oder einen
+Verhaltenskodex mit ausdrücklicher Lizenz wählen (zuständig: Tech Lead)].
 
 Geändert ist nur die Kontaktangabe im Abschnitt „Durchsetzung“.
 -->
@@ -60,7 +62,7 @@ Dieser Verhaltenskodex gilt für alle Gemeinschaftsbereiche und gilt auch, wenn 
 
 ## Durchsetzung
 
-Fälle von missbräuchlichem, belästigendem oder anderweitig inakzeptablem Verhalten können unter [OFFEN: Funktionsadresse des Project Owner, zum Beispiel verhaltenskodex@…] der für die Durchsetzung zuständigen Gemeinschaftsleitung gemeldet werden. Alle Beschwerden werden zeitnah und fair geprüft und ermittelt.
+Fälle von missbräuchlichem, belästigendem oder anderweitig inakzeptablem Verhalten können unter [OFFEN: Funktionsadresse für Meldungen zum Verhaltenskodex, zum Beispiel verhaltenskodex@… (zuständig: Project Owner)] der für die Durchsetzung zuständigen Gemeinschaftsleitung gemeldet werden. Alle Beschwerden werden zeitnah und fair geprüft und ermittelt.
 
 Die gesamte Gemeinschaftsleitung ist verpflichtet, die Privatsphäre und die Sicherheit derjenigen, die einen Vorfall gemeldet haben, zu respektieren.
 

@@ -19,7 +19,7 @@ Dieses Repo wird **öffentlich**, weil GitHub Standarddateien der Organisation n
 Geprüft am Dienstag, 01.12.2026, über die GitHub-API:
 
 - Das Repo ist noch **privat**. Solange das so ist, übernimmt GitHub die Standarddateien nicht in andere Repos, und das Profil erscheint nicht auf der Startseite der Organisation. Verlinkte Dateien sehen nur Mitglieder der Organisation mit Zugriff auf dieses Repo.
-- Der Badge oben ist rot, solange Platzhalter offen sind: Die Prüfung `placeholders` schlägt mit Absicht fehl, bis die Liste unter „Vor der Veröffentlichung ausfüllen“ abgearbeitet ist. Pflicht für den Merge sind nur `pre-commit`, `tests (Python 3.9)` und `tests (Python 3.13)`; die waren auf `main` grün.
+- Seit Donnerstag, 03.12.2026, sind keine Platzhalter mehr offen; damit wird auch die Prüfung `placeholders` grün. Pflicht für den Merge sind `pre-commit`, `tests (Python 3.9)` und `tests (Python 3.13)`.
 
 ## Inhalt
 
@@ -36,7 +36,7 @@ Geprüft am Dienstag, 01.12.2026, über die GitHub-API:
 | `.pre-commit-hooks.yaml`, `hooks/`, `pyproject.toml` | gemeinsame `pre-commit`-Hooks | Repos, die sie in ihrer `.pre-commit-config.yaml` einbinden |
 | `pre-commit/beispiel-config.yaml` | Beispiel, wie ein Repo die Hooks kombiniert | Vorlage zum Kopieren |
 | `renovate-config.json` | gemeinsames Renovate-Preset | Repos, die es in ihrer Renovate-Konfiguration erweitern |
-| `LICENSE.md` | Stand der Lizenzfrage und Vorschlag für dieses Repo | dieses Repo |
+| `LICENSE`, `LICENSES/`, `REUSE.toml` | Lizenzen: MIT für Code und Konfiguration, CC BY 4.0 für Texte, Zuordnung je Datei nach REUSE | dieses Repo |
 | `.pre-commit-config.yaml`, `.markdownlint.jsonc`, `.github/workflows/ci.yml` | Prüfungen dieses Repos: Tests der Hooks, gitleaks, markdownlint, offene Platzhalter | dieses Repo |
 
 **Wann GitHub die Standarddateien nimmt:** Nur wenn das jeweilige Repo selbst keine Datei dieser Art hat. Die Issue-Formulare gelten als Ganzes: Hat ein Repo einen eigenen Ordner `.github/ISSUE_TEMPLATE`, sieht es keines der Formulare von hier. `CONTRIBUTING.md` in `nala-ai-web` und `nala-infrastructure` ergänzt diese Datei und verweist am Anfang hierher.
@@ -143,19 +143,14 @@ Die Einstellungen von `vulnerabilityAlerts` setzt Renovate mit Vorrang vor allen
 - Für Sicherheits-PRs sind Dependency Graph und Dependabot Alerts im Repo eingeschaltet, und die Renovate-App darf Dependabot Alerts lesen (Berechtigung `vulnerability_alerts: read`, geprüft am 01.12.2026). `vulnerabilityAlerts` wirkt nur mit eingeschalteten Dependabot Alerts. Die Version-Updates und die Sicherheits-PRs von Dependabot bleiben aus, sonst entstehen doppelte PRs.
 - Pull Requests von Renovate brauchen kein Changelog-Fragment, auch Sicherheitsupdates nicht. In `nala-ai-web` listen die Release Notes Sicherheitsupdates von Renovate in einem eigenen Abschnitt (CONTRIBUTING.md dort, „Changelog-Fragmente“).
 
-## Vor der Veröffentlichung ausfüllen
+## Vor der Veröffentlichung
 
-Dieses Repo wird öffentlich. Vorher muss alles in dieser Liste erledigt sein; die Prüfung `placeholders` in der CI schlägt fehl, solange irgendwo im Repo ein offener Platzhalter oder eine To-do-Markierung steht (Suchmuster in `.github/workflows/ci.yml`, Job `placeholders`). Diese Liste ist vollständig: Jeder Platzhalter im Repo steht hier mit Datei und Zuständigkeit, und jeder Platzhalter im Text nennt selbst, wer ihn füllt (Stand Donnerstag, 03.12.2026).
+Dieses Repo wird öffentlich. Offene Platzhalter gibt es seit Donnerstag, 03.12.2026, keine mehr; die Prüfung `placeholders` in der CI schlägt fehl, sobald wieder einer oder eine To-do-Markierung dazukommt (Suchmuster in `.github/workflows/ci.yml`, Job `placeholders`).
 
-| Platzhalter | Datei | Was gebraucht wird | Zuständig |
-|---|---|---|---|
-| Reicht das DCO für Beiträge, die vor der Lizenzwahl entstehen? | `LICENSE.md`, „Beiträge bis dahin“ | Einschätzung, gegebenenfalls mit Rechtsberatung | Project Owner |
+Vor der Veröffentlichung bleiben diese Schritte:
 
-Dazu kommen Schritte ohne Platzhalter im Text:
-
-- [ ] Project Owner — Lizenz für dieses Repo entscheiden; der Vorschlag steht in [`LICENSE.md`](LICENSE.md) (MIT für Code, CC BY 4.0 für Texte), danach die dort genannten Schritte.
 - [ ] Tech Lead — „Private vulnerability reporting“ in diesem Repo und in jedem weiteren öffentlichen Repo einschalten (Settings → Code security). Ohne diese Einstellung fehlt die Schaltfläche „Report a vulnerability“, auf die `SECURITY.md` verweist.
-- [ ] Tech Lead — CI dieses Repos grün, auch `placeholders`.
+- [ ] Project Owner — das Repo öffentlich schalten.
 - [ ] Tech Lead — diesen Abschnitt entfernen.
 
 ## Mitmachen
@@ -172,12 +167,14 @@ Eine Änderung an `ki-muster.txt` oder an einem Hook betrifft alle Repos, die ih
 
 ## Lizenz
 
-Lizenz: noch nicht festgelegt, Entscheidung offen. Der Vorschlag für dieses Repo steht in [`LICENSE.md`](LICENSE.md); er gilt erst, wenn der Project Owner ihn bestätigt.
+Code und Konfiguration (Hooks, Tests, Workflows, Renovate-Preset, `ki-muster.txt`) stehen unter der [MIT-Lizenz](LICENSE), die Texte (Markdown-Dateien und Issue-Formulare) unter [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Die Zuordnung je Datei steht in [`REUSE.toml`](REUSE.toml). Rechteinhaber: wilde-natur.org gGmbH und Beitragende.
+
+Festgelegt am Donnerstag, 03.12.2026. Den bisherigen Inhalt hat die IT Titans GmbH im Rahmen ihrer Pro-bono-Arbeit erstellt; sie hat der Lizenzierung zugestimmt. Neue Beiträge kommen mit `Signed-off-by` nach dem Developer Certificate of Origin unter diese Lizenzen (siehe [`CONTRIBUTING.md`](CONTRIBUTING.md)).
 
 ## Kontakt
 
 | Anliegen | Rolle | Weg |
 |---|---|---|
 | Hooks, Renovate-Preset, Vorlagen, CI dieses Repos | Tech Lead | Issue oder Pull Request in diesem Repo |
-| Lizenz, Veröffentlichung des Repos | Project Owner | über den Tech Lead |
+| Veröffentlichung des Repos | Project Owner | über den Tech Lead |
 | Sicherheitslücke | Tech Lead | vertraulich nach [`SECURITY.md`](SECURITY.md), nie in einem Issue |

@@ -6,8 +6,8 @@ last_reviewed: 2026-12-03
 <!--
 Eigener Text der wilde-natur.org gGmbH, geschrieben am 03.12.2026. Er ersetzt
 die Übersetzung des Contributor Covenant 2.1, weil für deren Text keine Lizenz
-bestätigt war (geprüft am 25.11. und 01.12.2026). Der Text steht unter
-derselben Lizenz wie dieses Repo.
+bestätigt war (geprüft am 25.11. und 01.12.2026). Der Text steht wie alle
+Texte dieses Repos unter CC BY 4.0.
 -->
 
 # Verhaltenskodex

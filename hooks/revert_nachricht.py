@@ -65,9 +65,11 @@ def check(message: str) -> str | None:
         "  1. `git commit --amend -s` öffnet die Nachricht im Editor.\n"
         f"  2. Die erste Zeile ändern, zum Beispiel in `{suggestion(match.group('old'))}`.\n"
         "     Die Zeile `This reverts commit …` bleibt stehen.\n\n"
-        "Ein Rollback auf Production läuft als Hotfix auf einem Branch\n"
-        "`hotfix/revert-<thema>` von `master`; ein Revert auf `develop` ist ein\n"
-        "normaler Pull Request nach `develop` (Regeln: CONTRIBUTING.md des Repos)."
+        "In `nala-ai-web` läuft ein Rollback auf Production als Hotfix auf einem\n"
+        "Branch `hotfix/revert-<thema>` von `master`; ein Revert auf `develop` ist\n"
+        "ein normaler Pull Request nach `develop`. In den übrigen Repos ist ein\n"
+        "Revert ein normaler Pull Request auf den Standard-Branch.\n"
+        "Regeln: CONTRIBUTING.md des Repos."
     )
 
 

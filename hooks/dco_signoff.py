@@ -93,7 +93,9 @@ def check(message: str, expected_email: str | None) -> str | None:
             "(https://developercertificate.org/): Du darfst den Beitrag unter der\n"
             "Lizenz des Projekts einbringen. Sie wird von dir gesetzt, nie von einem Werkzeug.\n\n"
             "So geht es: `git commit -s` (neuer Commit) oder `git commit --amend -s`\n"
-            "(letzter Commit). Für mehrere Commits: `git rebase --signoff origin/develop`."
+            "(letzter Commit). Für mehrere Commits auf deinem Branch:\n"
+            "`git rebase --signoff origin/<Standard-Branch>`, in `nala-ai-web` also\n"
+            "`origin/develop`, in den übrigen Repos `origin/main`."
         )
     if expected_email and expected_email not in emails:
         return (

@@ -150,7 +150,6 @@ Dieses Repo wird öffentlich. Vorher muss alles in dieser Liste erledigt sein; d
 | Platzhalter | Datei | Was gebraucht wird | Zuständig |
 |---|---|---|---|
 | Reicht das DCO für Beiträge, die vor der Lizenzwahl entstehen? | `LICENSE.md`, „Beiträge bis dahin“ | Einschätzung, gegebenenfalls mit Rechtsberatung | Project Owner |
-| Commit-SHA des Tags `v0.1.0` als `rev` | `pre-commit/beispiel-config.yaml` | keine Eingabe von außen: den Tag nach dem Merge dieses Pull Requests auf `main` anlegen, dann den SHA eintragen | Tech Lead |
 
 Dazu kommen Schritte ohne Platzhalter im Text:
 

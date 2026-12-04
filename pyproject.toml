@@ -8,9 +8,10 @@ build-backend = "hatchling.build"
 
 [project]
 name = "nala-hooks"
-version = "0.1.0"
+version = "0.1.1"
 description = "Shared commit-msg hooks of wilde-natur-org-gGmbH: no AI attribution, DCO sign-off, revert message."
 requires-python = ">=3.9"
+license = { text = "MIT" }
 dependencies = []
 
 [project.scripts]

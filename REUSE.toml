@@ -1,0 +1,16 @@
+# Licensing of this repository, decided on 03.12.2026 (see README.md, "Lizenz").
+# Code and configuration: MIT. Texts (Markdown, issue forms): CC BY 4.0.
+# When several annotations match a file, the last one applies.
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 wilde-natur.org gGmbH und Beitragende"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["**/*.md", ".github/ISSUE_TEMPLATE/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 wilde-natur.org gGmbH und Beitragende"
+SPDX-License-Identifier = "CC-BY-4.0"

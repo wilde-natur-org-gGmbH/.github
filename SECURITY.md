@@ -1,6 +1,6 @@
 ---
 owner: Tech Lead
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-03
 ---
 
 # Sicherheitslücken melden
@@ -12,7 +12,7 @@ Diese Richtlinie gilt für alle Repos der wilde-natur.org gGmbH und für die Die
 **Bitte kein öffentliches Issue, keinen Pull Request und keinen Kommentar.** Eine öffentliche Meldung macht die Lücke bekannt, bevor sie geschlossen ist.
 
 1. **Über GitHub (bevorzugt):** Im betroffenen Repo unter **Security → Advisories → Report a vulnerability**. Die Meldung sehen nur die Verantwortlichen des Repos. GitHub bietet diesen Weg nur für öffentliche Repos an.
-2. **Per E-Mail:** Betrifft die Lücke ein Repo ohne diese Schaltfläche, die Website oder einen anderen Dienst, schreib an [OFFEN: Funktionsadresse für Sicherheitsmeldungen, zum Beispiel security@… (zuständig: Project Owner)].
+2. **Per E-Mail:** Betrifft die Lücke ein Repo ohne diese Schaltfläche, die Website oder einen anderen Dienst, schreib an den Tech Lead: Frank Trauernicht, <frank.trauernicht@it-titans.de>.
 
 Hilfreich sind:
 
@@ -42,8 +42,8 @@ Schick keine echten Zugangsdaten oder personenbezogenen Daten mit, auch keine, d
 
 | Schritt | Ziel |
 |---|---|
-| Eingangsbestätigung | innerhalb von [OFFEN: Frist, Vorschlag 5 Werktage (zuständig: Project Owner)] |
-| Erste Einschätzung (bestätigt oder nicht, Schweregrad) | innerhalb von [OFFEN: Frist, Vorschlag 10 Werktage (zuständig: Project Owner)] |
+| Eingangsbestätigung | innerhalb von 5 Werktagen |
+| Erste Einschätzung (bestätigt oder nicht, Schweregrad) | innerhalb von 10 Werktagen |
 | Behebung | je nach Schweregrad; wir halten dich über den Stand auf dem Laufenden |
 | Veröffentlichung | erst nach der Behebung und in Absprache mit dir; auf Wunsch nennen wir dich als Finder |
 

@@ -132,9 +132,24 @@ Ein Issue ist erledigt, wenn alles davon zutrifft:
 - [ ] Ein Changelog-Fragment liegt bei, oder der PR trägt begründet `no-changelog`.
 - [ ] Die Auswirkungen sind in der PR-Beschreibung angegeben.
 - [ ] Die Doku ist angepasst, oder sie ist nachweislich nicht betroffen.
+- [ ] Was im Betrieb läuft, ist übergabefähig beschrieben (Abschnitt „Übergabefähigkeit“).
 - [ ] Review oder Selbstreview ist abgeschlossen, alle Gespräche im PR sind aufgelöst.
 
 Die User Story selbst ist fertig, wenn das Team im Showcase alle Punkte ihrer Checkliste „Fertig, wenn …“ abgehakt hat. Bei einem Hotfix geschieht das direkt auf der Live-Seite.
+
+## Übergabefähigkeit
+
+Technische Leitung und Entwicklungsteam von NALA wechseln, und das wird wieder geschehen. Wer eine Rolle übernimmt, findet alles, was der Betrieb braucht, im Repo und im Handbuch, ohne jemanden fragen zu müssen. Was nur in einem Kopf, einem Chat, einer Mail oder auf einer Trello-Karte steht, gilt als nicht vorhanden.
+
+Wer etwas einrichtet oder ändert, das im Betrieb läuft (geplanter Workflow, Sicherung, Alarm, Token, Dienstkonto, Zugang zu einem externen Dienst), schreibt es im selben Zug auf: im README des betroffenen Ordners im selben Pull Request, im Handbuch in einem zugehörigen Pull Request in `nala-handbook`, beide gegenseitig verlinkt. Festzuhalten ist:
+
+- was es tut und wo es läuft;
+- welche Zugänge es braucht, wo sie liegen und wann sie ablaufen: Name und Ablageort, nie der Wert;
+- woran man merkt, dass es nicht mehr läuft, und wer dann benachrichtigt wird; fehlt so eine Meldung, steht das als offener Punkt dabei;
+- wie man es erneuert, repariert oder wiederherstellt, in Schritten, die jemand ohne Vorwissen ausführen kann;
+- wer zuständig ist, als Rolle. Steht irgendwo ein Personenname oder Login (etwa als Empfänger eines Alarms), nennt das Runbook „Person verlässt das Team“ die Stelle.
+
+Den Überblick gibt das Handbuch (`nala-handbook`, privat, nur für das Team), die Einzelheiten das README im jeweiligen Ordner. Beispiel: die Grafana-Sicherung, beschrieben in Handbuch 6.5 (Abschnitt Grafana) und in `grafana/README.md` in `nala-infrastructure`.
 
 ## Sprache
 

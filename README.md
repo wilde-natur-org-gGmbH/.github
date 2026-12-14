@@ -118,10 +118,11 @@ Ein Repo übernimmt das Preset in seiner `renovate.json`:
 | Automatischer Merge | Siehe die Tabelle darunter. Gemergt wird über die Auto-Merge-Funktion von GitHub (`platformAutomerge`) mit Squash, sobald die Pflicht-Prüfungen des Rulesets grün sind. |
 | Festnageln | GitHub Actions und Docker-Images auf Digest (`helpers:pinGitHubActionDigests`, `docker:pinDigests`) |
 | Lock-Dateien | Pflege einmal im Monat (`:maintainLockFilesMonthly`, am Monatsersten vor 4 Uhr) |
-| Sicherheitslücken | sofort, außerhalb des Zeitplans und ohne Wartezeit, Typ `fix(deps)`, Labels `dependencies` und `security`. Quellen: die Dependabot-Alerts des Repos (`vulnerabilityAlerts`) und zusätzlich die Datenbank osv.dev (`osvVulnerabilityAlerts`; in Renovate 44 als experimentell markiert). Höchstens fünf Sicherheits-PRs gleichzeitig offen (`vulnerabilityAlerts.prConcurrentLimit`), zusätzlich zu den übrigen PRs |
+| Sicherheitslücken | sofort, außerhalb des Zeitplans und ohne Wartezeit, Typ `fix(deps)`, Labels `dependencies` und `security`. Den Zusatz `[security]` am Titelende lässt das Preset weg (`commitMessageSuffix`), sonst passt der Titel bei langen Namen nicht in die rund 65 Zeichen; `fix(deps)` bekommen ohnehin nur Sicherheitsupdates. Quellen: die Dependabot-Alerts des Repos (`vulnerabilityAlerts`) und zusätzlich die Datenbank osv.dev (`osvVulnerabilityAlerts`; in Renovate 44 als experimentell markiert). Höchstens fünf Sicherheits-PRs gleichzeitig offen (`vulnerabilityAlerts.prConcurrentLimit`), zusätzlich zu den übrigen PRs |
 | Übersicht | Dependency Dashboard als Issue |
 | Labels | `dependencies`, `no-changelog` |
 | Commits | `chore(deps): …` (`:semanticCommits`) |
+| PR-Titel | rund 65 Zeichen: Der Titel wird beim Squash zur Commit-Kopfzeile, und die Prüfung `pr-conventions` in `nala-ai-web` erlaubt dafür 72 Zeichen samt der angehängten PR-Nummer (`(#123)` mit Leerzeichen davor), bei dreistelligen Nummern also 65 für den Titel. Dazu fehlt das Wort `dependency` (`update ruff to v0.17.7`), und GitHub Actions, pre-commit-Hooks, TFLint-Plugins und Docker-Images stehen nur mit dem letzten Teil ihres Namens im Titel, ohne Besitzer, Registry und Namespace: `update setup-gcloud action to v3`, `update ruff-pre-commit hook to v0.17.7`, `update cloud-sdk docker digest to d21722b`. Den vollen Namen nennt die PR-Beschreibung. |
 
 Welche Updates automatisch gemergt werden:
 

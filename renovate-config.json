@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared Renovate preset of wilde-natur-org-gGmbH. Use with: \"extends\": [\"local>wilde-natur-org-gGmbH/.github:renovate-config\"]. Minor, patch, digest and pin updates, lock file maintenance and non-major security fixes merge automatically once the required checks of the repository's ruleset are green; major updates always wait for a human.",
+  "description": "Shared Renovate preset of wilde-natur-org-gGmbH. Use with: \"extends\": [\"local>wilde-natur-org-gGmbH/.github:renovate-config\"]. Minor, patch, digest and pin updates, lock file maintenance and non-major security fixes merge automatically once the required checks of the repository's ruleset are green; major updates always wait for a human. The top-level commitMessageTopic drops Renovate's word 'dependency' ('{{{depName}}}' instead of 'dependency {{{depName}}}'), because the PR title is also the squash commit header and the pr-conventions check in nala-ai-web allows at most 72 characters including the ' (#123)' GitHub appends, so about 65 for the title. Own topics of managers, deps and datasources (OpenTofu, Node.js), groups, lock file maintenance and pins stay; the 'Short PR titles' packageRules replace the topic for github-actions, pre-commit, tflint-plugin and the docker datasource.",
   "extends": [
     "config:recommended",
     ":semanticCommits",
@@ -24,7 +24,7 @@
   "platformAutomerge": true,
   "automergeType": "pr",
   "automergeStrategy": "squash",
-  "commitMessageTopic": "{{depName}}",
+  "commitMessageTopic": "{{{depName}}}",
   "dependencyDashboard": {
     "enabled": true,
     "labels": [
@@ -40,7 +40,7 @@
     "automerge": true
   },
   "vulnerabilityAlerts": {
-    "description": "Security fixes from the repository's Dependabot alerts (needs Dependabot alerts enabled and the Renovate app allowed to read them) and from osv.dev. Renovate applies these settings with priority over all packageRules, so automerge is deliberately not set here: it would also merge major security fixes. Whether a security fix merges automatically is decided by its update type in packageRules. prConcurrentLimit 5 keeps at most five security PRs open at a time (on top of the regular PRs), so a backlog of alerts arrives step by step instead of all at once. commitMessageSuffix is empty instead of Renovate's ' [security]': the label security and the type fix(deps), which only security fixes get in this preset, already mark them, and without the eleven characters a security fix of a GitHub Action with a long name still fits into the 65 characters of the pr-conventions check (see the 'Short PR titles' rules).",
+    "description": "Security fixes from the repository's Dependabot alerts (needs Dependabot alerts enabled and the Renovate app allowed to read them) and from osv.dev. Renovate applies these settings with priority over all packageRules, so automerge is deliberately not set here: it would also merge major security fixes. Whether a security fix merges automatically is decided by its update type in packageRules. prConcurrentLimit 5 keeps at most five security PRs open at a time (on top of the regular PRs), so a backlog of alerts arrives step by step instead of all at once. commitMessageSuffix is empty instead of Renovate's ' [security]': the label security and the type fix(deps), which only security fixes get in this preset, already mark them, and without the eleven characters a security fix of a GitHub Action with a long name still fits into the roughly 65 characters of the pr-conventions check (see the 'Short PR titles' rules).",
     "enabled": true,
     "labels": [
       "dependencies",
@@ -61,7 +61,7 @@
       "semanticCommitScope": "deps"
     },
     {
-      "description": "Short PR titles, part 1: GitHub Actions and reusable workflows are named by the repository name without its owner, for example 'setup-gcloud action' for google-github-actions/setup-gcloud. The PR title is also the squash commit header, and the pr-conventions check in nala-ai-web allows at most 72 characters including the ' (#123)' GitHub appends, so 65 for the title. For the same reason the top-level commitMessageTopic drops Renovate's word 'dependency' ('{{depName}}' instead of 'dependency {{depName}}'), so long npm and Python package names fit as well. Managers and datasources with their own topic (OpenTofu, Node.js, lock file maintenance, groups) keep theirs.",
+      "description": "Short PR titles, part 1: GitHub Actions and reusable workflows are named by the repository name without its owner, for example 'setup-gcloud action' for google-github-actions/setup-gcloud. Why titles are shortened: see the description at the top of this preset.",
       "matchManagers": [
         "github-actions"
       ],
